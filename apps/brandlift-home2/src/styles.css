@@ -1,0 +1,207 @@
+@layer theme, base, components, utilities;
+
+/* HeroUI à-la-carte: prelude + only the components this page renders, in components/index.css order. */
+@import "tailwindcss";
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/components/close-button.css" layer(components);
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/accordion.css" layer(components);
+@import "@heroui/styles/components/link.css" layer(components);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/chip.css" layer(components);
+@import "@heroui/styles/components/progress-bar.css" layer(components);
+@import "@heroui/styles/components/card.css" layer(components);
+@import "@heroui/styles/components/separator.css" layer(components);
+@import "@heroui/styles/components/surface.css" layer(components);
+@import "@heroui/styles/components/avatar.css" layer(components);
+@import "@heroui/styles/components/avatar-group.css" layer(components);
+@import "@heroui/styles/components/drawer.css" layer(components);
+@import "@heroui/styles/components/popover.css" layer(components);
+
+@source "../../../packages/react/src";
+@source not "../../../packages/react/src/**/*.stories.tsx";
+@source not "../../../packages/react/src/**/*.test.tsx";
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0f172a;
+  --color-body: #334155;
+  --color-brand: #6440e8;
+  --color-brand-2: #7c3aed;
+  --color-brand-soft: #eef0fe;
+  --color-mint: #10b981;
+}
+
+/* Unlayered on purpose: HeroUI's theme lives in cascade layers, so these win without !important. */
+:root {
+  --accent: #6440e8;
+  --accent-foreground: #ffffff;
+  --focus: #6440e8;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --separator: #e2e8f0;
+  --surface-secondary: #f8fafc;
+  --radius: 0.75rem;
+  --bl-grad: linear-gradient(135deg, #6440e8 0%, #7c3aed 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#bl-home2 :where(h1, h2, h3, h4) {
+  letter-spacing: -0.025em;
+}
+
+/* Brand gradient on HeroUI's primary button */
+#bl-home2 .button--primary {
+  background: var(--bl-grad);
+  box-shadow: 0 6px 20px rgb(100 64 232 / 0.28);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+
+#bl-home2 .button--primary:hover,
+#bl-home2 .button--primary[data-hovered="true"] {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgb(100 64 232 / 0.38);
+}
+
+.bl-grad-text {
+  background: linear-gradient(135deg, #0f172a 0%, #3b1f8e 45%, #7c3aed 80%, #a855f7 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bl-grad-shift 8s ease-in-out infinite;
+}
+
+.bl-accent-text {
+  background: var(--bl-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bl-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+
+.bl-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: bl-float 14s ease-in-out infinite;
+}
+
+.bl-glass {
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 18px 40px rgb(15 23 42 / 0.12);
+}
+
+.bl-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.bl-marquee-track {
+  animation: bl-marquee 32s linear infinite;
+}
+
+.bl-marquee:hover .bl-marquee-track {
+  animation-play-state: paused;
+}
+
+.bl-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bl-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Prerendered HTML must stay visible if scripts never run. */
+.no-js .bl-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.bl-bar {
+  transform-origin: bottom;
+  animation: bl-grow 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes bl-grad-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bl-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes bl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bl-grow {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-grad-text,
+  .bl-orb,
+  .bl-marquee-track,
+  .bl-bar {
+    animation: none;
+  }
+
+  .bl-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

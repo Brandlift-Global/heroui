@@ -1,0 +1,290 @@
+import type {NavLink} from "../data";
+
+import {
+  ArrowRight,
+  Bars,
+  BookOpen,
+  Briefcase,
+  ChartLine,
+  ChevronDown,
+  Envelope,
+  Gear,
+  Globe,
+  House,
+  Layers,
+  Magnifier,
+  Megaphone,
+  Palette,
+  Persons,
+  Sparkles,
+  Xmark,
+} from "@gravity-ui/icons";
+import {Accordion, Avatar, Button, Drawer, Popover} from "@heroui/react";
+import {useEffect, useState} from "react";
+
+import {
+  LOGO_URL,
+  aboutMenu,
+  exploreMenu,
+  resourcesMenu,
+  servicesMenu,
+  socials,
+  topLinks,
+} from "../data";
+import {Container, LinkButton, SocialIcon, cx} from "../ui";
+
+const icons: Record<string, typeof Palette> = {
+  "/about/": Persons,
+  "/automations/": Gear,
+  "/blog/": BookOpen,
+  "/branding/": Palette,
+  "/case-studies/": ChartLine,
+  "/contact/": Envelope,
+  "/free-audit/": Magnifier,
+  "/generative-engine-optimization/": Sparkles,
+  "/how-it-works/": Layers,
+  "/resources/": Briefcase,
+  "/social-media-marketing/": Megaphone,
+  "/web-development/": Globe,
+};
+
+const tones = [
+  "bg-violet-100 text-violet-700",
+  "bg-indigo-50 text-indigo-600",
+  "bg-blue-50 text-blue-600",
+  "bg-fuchsia-50 text-fuchsia-600",
+  "bg-amber-50 text-amber-600",
+  "bg-emerald-50 text-emerald-600",
+];
+
+const MenuLink = ({item, tone}: {item: NavLink; tone: number}) => {
+  const Icon = icons[item.href] ?? House;
+
+  return (
+    <a
+      className="group flex items-start gap-3 rounded-xl p-2.5 no-underline transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-accent"
+      href={item.href}
+    >
+      <span
+        className={cx(
+          "grid size-9 shrink-0 place-items-center rounded-lg",
+          tones[tone % tones.length],
+        )}
+      >
+        <Icon height={16} width={16} />
+      </span>
+      <span className="flex flex-col">
+        <span className="text-ink text-sm font-semibold group-hover:text-accent">{item.label}</span>
+        <span className="text-[13px] text-muted">{item.description}</span>
+      </span>
+    </a>
+  );
+};
+
+const MenuColumn = ({
+  items,
+  offset = 0,
+  title,
+}: {
+  title: string;
+  items: NavLink[];
+  offset?: number;
+}) => (
+  <div className="flex flex-col gap-1">
+    <p className="mb-1 px-2.5 text-[11px] font-bold tracking-[0.08em] text-muted uppercase">
+      {title}
+    </p>
+    {items.map((item, i) => (
+      <MenuLink key={item.href + item.label} item={item} tone={i + offset} />
+    ))}
+  </div>
+);
+
+const MegaTrigger = ({label}: {label: string}) => (
+  <Button className="text-body gap-1 font-semibold" size="sm" variant="ghost">
+    {label}
+    <ChevronDown className="opacity-60" height={14} width={14} />
+  </Button>
+);
+
+const ServicesMenu = () => (
+  <Popover>
+    <MegaTrigger label="Services" />
+    <Popover.Content className="w-[min(880px,calc(100vw-2rem))] p-0" offset={14} placement="bottom">
+      <Popover.Dialog
+        aria-label="Services"
+        className="grid gap-6 p-5 md:grid-cols-[1.3fr_1fr_1.1fr]"
+      >
+        <MenuColumn items={servicesMenu} title="Our Services" />
+        <MenuColumn items={exploreMenu} offset={3} title="Explore" />
+        <div className="from-brand-soft flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-br to-violet-50 p-5">
+          <div className="bl-glass rounded-xl p-4">
+            <p className="text-mint flex items-center gap-2 text-xs font-semibold">
+              <span className="bg-mint size-2 animate-pulse rounded-full" />3 slots this week
+            </p>
+            <p className="text-ink mt-1 text-lg font-bold">Wed · 2:00 PM</p>
+            <p className="text-xs text-muted">Strategy call · 15 min</p>
+            <div className="mt-3 flex items-center gap-2">
+              <Avatar className="size-6 text-[10px]" size="sm">
+                <Avatar.Fallback>SR</Avatar.Fallback>
+              </Avatar>
+              <Avatar className="-ml-3 size-6 text-[10px]" size="sm">
+                <Avatar.Fallback>JM</Avatar.Fallback>
+              </Avatar>
+              <span className="text-xs text-muted italic">Real humans</span>
+            </div>
+          </div>
+          <div>
+            <p className="text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
+              Not sure where to start?
+            </p>
+            <p className="text-ink mt-1 text-base font-bold">Book a free strategy call</p>
+            <p className="mt-1 text-sm text-muted">
+              15 minutes to map your growth priorities and pick the right service.
+            </p>
+          </div>
+          <LinkButton className="w-full" href="/contact/" size="sm">
+            Talk to us <ArrowRight height={14} width={14} />
+          </LinkButton>
+        </div>
+      </Popover.Dialog>
+    </Popover.Content>
+  </Popover>
+);
+
+const CompanyMenu = () => (
+  <Popover>
+    <MegaTrigger label="Company" />
+    <Popover.Content className="w-[min(600px,calc(100vw-2rem))] p-0" offset={14} placement="bottom">
+      <Popover.Dialog aria-label="Company" className="grid gap-6 p-5 sm:grid-cols-2">
+        <MenuColumn items={aboutMenu} offset={1} title="About BrandLift" />
+        <MenuColumn items={resourcesMenu} offset={2} title="Resources" />
+      </Popover.Dialog>
+    </Popover.Content>
+  </Popover>
+);
+
+const MobileSection = ({id, items, title}: {id: string; title: string; items: NavLink[]}) => (
+  <Accordion.Item id={id}>
+    <Accordion.Heading>
+      <Accordion.Trigger className="text-ink px-2 text-base font-semibold">
+        {title}
+        <Accordion.Indicator>
+          <ChevronDown />
+        </Accordion.Indicator>
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body className="flex flex-col gap-1 pb-3">
+        {items.map((item, i) => (
+          <MenuLink key={item.href + item.label} item={item} tone={i} />
+        ))}
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+);
+
+const MobileMenu = () => (
+  <Drawer>
+    <Button isIconOnly aria-label="Open menu" className="lg:hidden" variant="ghost">
+      <Bars height={20} width={20} />
+    </Button>
+    <Drawer.Backdrop>
+      <Drawer.Content className="w-[min(380px,100vw)]" placement="right">
+        <Drawer.Dialog aria-label="Site menu">
+          <Drawer.Header className="flex flex-row items-center justify-between">
+            <img alt="BrandLift Global" className="h-8 w-auto" src={LOGO_URL} />
+            <Button isIconOnly aria-label="Close menu" slot="close" size="sm" variant="ghost">
+              <Xmark height={18} width={18} />
+            </Button>
+          </Drawer.Header>
+          <Drawer.Body className="flex flex-col gap-2">
+            <Accordion>
+              <MobileSection id="services" items={servicesMenu} title="Services" />
+              <MobileSection
+                id="company"
+                items={[...aboutMenu, ...resourcesMenu.slice(0, 3)]}
+                title="Company"
+              />
+            </Accordion>
+            {[...topLinks, {href: "/free-audit/", label: "Free Audit"}].map((link) => (
+              <a
+                key={link.href}
+                className="text-ink rounded-xl px-2 py-3 text-base font-semibold no-underline hover:bg-surface-secondary"
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            ))}
+          </Drawer.Body>
+          <Drawer.Footer className="flex flex-col items-stretch gap-4">
+            <LinkButton className="w-full" href="/contact/">
+              Get started <ArrowRight height={16} width={16} />
+            </LinkButton>
+            <div className="flex items-center justify-center gap-2">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  aria-label={s.label}
+                  className="text-body grid size-10 place-items-center rounded-full border border-border hover:border-accent hover:text-accent"
+                  href={s.href}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <SocialIcon name={s.label} />
+                </a>
+              ))}
+            </div>
+          </Drawer.Footer>
+        </Drawer.Dialog>
+      </Drawer.Content>
+    </Drawer.Backdrop>
+  </Drawer>
+);
+
+export const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, {passive: true});
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={cx(
+        "sticky top-[var(--wp-admin--admin-bar--height,0px)] z-50 border-b bg-white/90 backdrop-blur-xl transition-shadow",
+        scrolled ? "border-border shadow-[0_4px_24px_rgb(15_23_42/0.06)]" : "border-transparent",
+      )}
+    >
+      <Container className="flex h-[72px] items-center gap-6">
+        <a aria-label="BrandLift Global home" className="shrink-0" href="/">
+          <img alt="BrandLift Global" className="h-[38px] w-auto" src={LOGO_URL} />
+        </a>
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+          <ServicesMenu />
+          <CompanyMenu />
+          {topLinks.map((link) => (
+            <a
+              key={link.href}
+              className="text-body rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors hover:text-accent"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <LinkButton className="hidden sm:inline-flex" href="/contact/" size="sm">
+            Get started
+          </LinkButton>
+          <MobileMenu />
+        </div>
+      </Container>
+    </header>
+  );
+};
