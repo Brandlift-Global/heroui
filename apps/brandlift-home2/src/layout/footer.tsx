@@ -41,7 +41,7 @@ export const Footer = () => (
           <a aria-label="BrandLift Global home" href="/">
             <img
               alt="BrandLift Global"
-              className="h-9 w-auto brightness-0 invert"
+              className="bl-logo h-9 w-auto"
               height={36}
               src={LOGO_URL}
               width={260}

@@ -9,7 +9,7 @@ import {WpSlot} from "../wp";
 const Post = () => (
   <>
     <article>
-      <header className="relative isolate overflow-hidden bg-[#F8FAFC]">
+      <header className="bg-soft relative isolate overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <div className="bl-grid-bg absolute inset-0" />
           <div className="bl-orb top-[-40%] left-[10%] size-[420px] bg-violet-300" />
@@ -42,7 +42,7 @@ const Post = () => (
         <div className="grid gap-12 pb-20 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
           <WpSlot className="bl-prose mx-auto w-full max-w-[720px] pt-4" name="post-content" />
           <aside className="flex flex-col gap-5 lg:sticky lg:top-28 lg:self-start">
-            <Card className="overflow-hidden rounded-[24px] border-0 bg-[linear-gradient(145deg,#1e1452,#4326a0_60%,#6440e8)] p-6 text-white">
+            <Card className="bl-deep-grad bl-on-brand overflow-hidden rounded-[24px] border-0 p-6 text-white">
               <p className="text-xs font-bold tracking-[0.12em] text-violet-200 uppercase">
                 Free growth audit
               </p>
@@ -58,7 +58,7 @@ const Post = () => (
                 ))}
               </ul>
               <LinkButton
-                className="!text-ink mt-5 w-full rounded-xl !bg-white !bg-none"
+                className="mt-5 w-full rounded-xl !bg-white !bg-none !text-slate-900"
                 href="/free-audit/"
               >
                 Get my free audit <ArrowRight height={14} width={14} />

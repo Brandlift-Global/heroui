@@ -15,19 +15,16 @@ const auditChecks = [
 ];
 
 export const Cta = () => (
-  <section className="bg-white pb-24 sm:pb-32" id="contact">
+  <section className="bg-page pb-24 sm:pb-32" id="contact">
     <Container>
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-[#1e1452]">
+        <div className="bl-on-brand relative isolate overflow-hidden rounded-[32px] bg-[#1e1452]">
           <Photo
             alt=""
             className="absolute inset-0 -z-20 h-full w-full object-cover"
             slot="cta-bg"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(20_12_56/0.96)_0%,rgb(46_26_130/0.9)_45%,rgb(100_64_232/0.55)_100%)]"
-          />
+          <div aria-hidden="true" className="bl-photo-veil absolute inset-0 -z-10" />
           <div className="grid gap-12 px-6 py-14 text-white sm:px-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-16 lg:py-20">
             <div className="flex flex-col items-start gap-6">
               <Chip className="bg-white/15 font-semibold text-white" size="md">
@@ -42,7 +39,7 @@ export const Cta = () => (
               </p>
               <div className="flex flex-wrap gap-3">
                 <LinkButton
-                  className="!text-ink h-13 rounded-2xl !bg-white !bg-none px-7 !shadow-[0_10px_30px_rgb(0_0_0/0.25)]"
+                  className="h-13 rounded-2xl !bg-white !bg-none px-7 !text-slate-900 !shadow-[0_10px_30px_rgb(0_0_0/0.25)]"
                   href="/free-audit/"
                   size="lg"
                 >

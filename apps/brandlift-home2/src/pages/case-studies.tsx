@@ -104,7 +104,7 @@ const CaseStudies = () => (
         }
       />
       <Reveal>
-        <Card className="grid gap-10 overflow-visible rounded-[32px] border border-border bg-white p-6 shadow-[0_20px_60px_rgb(15_23_42/0.06)] sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:p-10">
+        <Card className="bg-card grid gap-10 overflow-visible rounded-[32px] border border-border p-6 shadow-[0_20px_60px_rgb(15_23_42/0.06)] sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:p-10">
           <div className="relative">
             <Photo
               alt="Parcel being handed over for delivery"
@@ -158,7 +158,7 @@ const CaseStudies = () => (
       <div className="grid gap-6 md:grid-cols-2">
         {stories.map((s, i) => (
           <Reveal key={s.title} as="article" className="flex" delay={(i % 2) * 100}>
-            <Card className="group flex w-full gap-5 rounded-[28px] border border-border bg-white p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(83_49_201/0.1)] sm:p-6">
+            <Card className="group bg-card flex w-full gap-5 rounded-[28px] border border-border p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(83_49_201/0.1)] sm:p-6">
               <div className="overflow-hidden rounded-[18px]">
                 <Photo
                   alt=""

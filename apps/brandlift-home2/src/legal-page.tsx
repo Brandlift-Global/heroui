@@ -13,10 +13,10 @@ export const LegalPage = ({doc, lead, title}: {doc: Doc; title: string; lead: st
     <PageHero crumbs={[{href: "", label: title}]} eyebrow="Legal" lead={lead} title={title}>
       <p className="bl-enter text-sm font-semibold text-muted">Last updated {doc.updated}</p>
     </PageHero>
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-page py-16 sm:py-20">
       <Container className="grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <Card className="rounded-[20px] border border-black/5 bg-[#F8FAFC] p-5 shadow-none">
+          <Card className="bg-soft rounded-[20px] border border-border p-5 shadow-none">
             <p className="text-ink mb-3 flex items-center gap-2 text-sm font-bold">
               <FileText className="text-accent" height={16} width={16} /> On this page
             </p>
@@ -25,7 +25,7 @@ export const LegalPage = ({doc, lead, title}: {doc: Doc; title: string; lead: st
                 {doc.toc.map((t, i) => (
                   <li key={t.id}>
                     <a
-                      className="text-body flex gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-white hover:text-accent"
+                      className="text-body hover:bg-card flex gap-2 rounded-lg px-2 py-1.5 transition-colors hover:text-accent"
                       href={`#${t.id}`}
                     >
                       <span className="w-5 shrink-0 text-muted tabular-nums">{i + 1}.</span>

@@ -5,7 +5,7 @@ import {differenceRows} from "../data";
 import {Container, Eyebrow, Photo, Reveal} from "../ui";
 
 export const Difference = () => (
-  <section className="relative overflow-hidden bg-[#F8FAFC] py-24 sm:py-32" id="difference">
+  <section className="bg-soft relative overflow-hidden py-24 sm:py-32" id="difference">
     <Container className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       <Reveal className="relative mx-auto w-full max-w-[440px]">
         <div
@@ -47,7 +47,7 @@ export const Difference = () => (
           honest comparison.
         </p>
 
-        <div className="w-full overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_14px_40px_rgb(15_23_42/0.06)]">
+        <div className="bg-card w-full overflow-hidden rounded-[24px] border border-border shadow-[0_14px_40px_rgb(15_23_42/0.06)]">
           <div className="grid grid-cols-[1.3fr_1fr_1fr] items-center gap-3 border-b border-border bg-slate-50/80 px-5 py-3.5 text-[11px] font-bold tracking-[0.08em] text-muted uppercase sm:px-6">
             <span>What you get</span>
             <span>Juggling vendors</span>

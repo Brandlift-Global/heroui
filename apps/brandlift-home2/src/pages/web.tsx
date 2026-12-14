@@ -136,7 +136,7 @@ const Web = () => (
       aside={
         <PhotoAside alt="Designer building a website on a laptop at a white desk" slot="pg-web">
           <div className="bl-glass bl-bob absolute top-8 -left-4 w-[230px] overflow-hidden rounded-2xl sm:-left-12">
-            <div className="flex items-center gap-1.5 border-b border-white/60 bg-white/60 px-3 py-2">
+            <div className="bg-card/60 flex items-center gap-1.5 border-b border-white/60 px-3 py-2">
               {["bg-red-300", "bg-amber-300", "bg-emerald-300"].map((c) => (
                 <span key={c} className={`size-2 rounded-full ${c}`} />
               ))}
@@ -240,7 +240,7 @@ const Web = () => (
       }
       footer={
         <Reveal>
-          <Card className="grid gap-8 rounded-[28px] border border-border bg-white p-8 sm:p-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <Card className="bg-card grid gap-8 rounded-[28px] border border-border p-8 sm:p-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
               <p className="text-xs font-bold tracking-[0.12em] text-accent uppercase">
                 Included with every build

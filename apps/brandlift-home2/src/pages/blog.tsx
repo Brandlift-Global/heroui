@@ -5,7 +5,7 @@ import {WpSlot} from "../wp";
 /** Blog index and archives: WordPress fills the heading, lead, cards and pagination. */
 const Blog = () => (
   <>
-    <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
+    <section className="bg-soft relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="bl-grid-bg absolute inset-0" />
         <div className="bl-orb top-[-30%] left-[-6%] size-[420px] bg-violet-300" />

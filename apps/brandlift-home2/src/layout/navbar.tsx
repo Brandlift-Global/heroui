@@ -23,6 +23,7 @@ import {Accordion, Avatar, Button, Drawer, Popover} from "@heroui/react";
 import {useEffect, useRef, useState} from "react";
 
 import {LOGO_URL, aboutMenu, exploreMenu, resourcesMenu, servicesMenu, topLinks} from "../data";
+import {ThemeToggle} from "../theme";
 import {Container, LinkButton, cx} from "../ui";
 
 const icons: Record<string, typeof Palette> = {
@@ -199,7 +200,7 @@ const MobileMenu = () => (
           <Drawer.Header className="flex flex-row items-center justify-between">
             <img
               alt="BrandLift Global"
-              className="h-7 w-auto"
+              className="bl-logo h-7 w-auto"
               height={28}
               src={LOGO_URL}
               width={202}
@@ -274,7 +275,7 @@ export const Navbar = ({path = "/"}: {path?: string}) => {
   return (
     <header
       className={cx(
-        "sticky top-[var(--wp-admin--admin-bar--height,0px)] z-50 border-b bg-white/90 backdrop-blur-xl transition-shadow",
+        "bg-page/85 sticky top-[var(--wp-admin--admin-bar--height,0px)] z-50 border-b backdrop-blur-xl transition-shadow",
         scrolled ? "border-border shadow-[0_4px_24px_rgb(15_23_42/0.06)]" : "border-transparent",
       )}
     >
@@ -282,7 +283,7 @@ export const Navbar = ({path = "/"}: {path?: string}) => {
         <a aria-label="BrandLift Global home" className="shrink-0" href="/">
           <img
             alt="BrandLift Global"
-            className="h-8 w-auto sm:h-9"
+            className="bl-logo h-8 w-auto sm:h-9"
             height={36}
             src={LOGO_URL}
             width={260}
@@ -312,6 +313,7 @@ export const Navbar = ({path = "/"}: {path?: string}) => {
           >
             Free audit
           </a>
+          <ThemeToggle />
           <LinkButton className="hidden rounded-xl sm:inline-flex" href="/contact/" size="sm">
             Get started <ArrowRight height={14} width={14} />
           </LinkButton>

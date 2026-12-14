@@ -172,7 +172,7 @@ const About = () => (
           <ul className="grid gap-4 sm:grid-cols-2">
             {reasons.map((r, i) => (
               <Reveal key={r.title} as="li" delay={i * 70}>
-                <div className="flex h-full gap-4 rounded-2xl border border-border bg-white p-5">
+                <div className="bg-card flex h-full gap-4 rounded-2xl border border-border p-5">
                   <IconTile icon={r.icon} index={i} />
                   <div>
                     <p className="text-ink font-bold">{r.title}</p>
@@ -184,7 +184,7 @@ const About = () => (
           </ul>
         </div>
         <Reveal>
-          <Card className="relative overflow-hidden rounded-[32px] border-0 bg-[linear-gradient(135deg,#1e1452_0%,#4326a0_55%,#6440e8_100%)] p-10 text-white sm:p-12">
+          <Card className="bl-deep-grad bl-on-brand relative overflow-hidden rounded-[32px] border-0 p-10 text-white sm:p-12">
             <div aria-hidden="true" className="bl-grid-dark absolute inset-0" />
             <span
               aria-hidden="true"

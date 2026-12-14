@@ -20,7 +20,7 @@ const channels = [
 
 const Contact = () => (
   <>
-    <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
+    <section className="bg-soft relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="bl-grid-bg absolute inset-0" />
         <div className="bl-orb top-[-20%] left-[-8%] size-[440px] bg-violet-300" />
@@ -93,7 +93,7 @@ const Contact = () => (
         </div>
 
         <div className="bl-enter lg:pt-4" style={{animationDelay: "160ms"}}>
-          <Card className="rounded-[32px] border border-border bg-white p-6 shadow-[0_30px_80px_rgb(83_49_201/0.12)] sm:p-9">
+          <Card className="bg-card rounded-[32px] border border-border p-6 shadow-[0_30px_80px_rgb(83_49_201/0.12)] sm:p-9">
             <Card.Header className="mb-6 gap-1 p-0">
               <Card.Title className="text-ink text-2xl font-extrabold">
                 Send us a message

@@ -56,7 +56,7 @@ const platforms = [
   {name: "Instagram", tone: "bg-gradient-to-br from-fuchsia-500 via-rose-500 to-amber-400"},
   {name: "Facebook", tone: "bg-[#1877F2]"},
   {name: "LinkedIn", tone: "bg-[#0A66C2]"},
-  {name: "TikTok", tone: "bg-[#111111]"},
+  {name: "TikTok", tone: "bg-[#111111] ring-1 ring-white/20"},
   {name: "YouTube", tone: "bg-[#FF0033]"},
   {name: "Google Ads", tone: "bg-[linear-gradient(135deg,#4285F4,#34A853)]"},
 ];
@@ -82,7 +82,7 @@ const Social = () => (
                 ["847", "Engagements"],
                 ["3.2%", "Eng. rate"],
               ].map(([v, l]) => (
-                <div key={l} className="rounded-xl bg-white/80 px-1 py-2">
+                <div key={l} className="bg-card/80 rounded-xl px-1 py-2">
                   <p className="font-display text-ink text-sm font-extrabold">{v}</p>
                   <p className="text-[10px] text-muted">{l}</p>
                 </div>
@@ -138,7 +138,7 @@ const Social = () => (
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {platforms.map((p, i) => (
           <Reveal key={p.name} as="li" delay={i * 60}>
-            <div className="flex flex-col items-center gap-3 rounded-[22px] border border-border bg-white px-4 py-6 text-center transition-all hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(83_49_201/0.1)]">
+            <div className="bg-card flex flex-col items-center gap-3 rounded-[22px] border border-border px-4 py-6 text-center transition-all hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(83_49_201/0.1)]">
               <span
                 className={cx("grid size-12 place-items-center rounded-2xl text-white", p.tone)}
               >

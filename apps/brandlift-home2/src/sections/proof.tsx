@@ -5,7 +5,7 @@ import {stats, stepPhotos, steps} from "../data";
 import {Container, CountUp, LinkButton, Photo, Reveal, SectionHeading, cx} from "../ui";
 
 export const Process = () => (
-  <section className="relative overflow-hidden bg-white py-24 sm:py-32" id="process">
+  <section className="bg-page relative overflow-hidden py-24 sm:py-32" id="process">
     <Container>
       <SectionHeading
         eyebrow="How it works"
@@ -30,7 +30,7 @@ export const Process = () => (
           >
             <div className="relative">
               <div className="rounded-full bg-[conic-gradient(from_180deg,#6440E8,#A855F7,#EC4899,#6440E8)] p-[3px] shadow-[0_18px_40px_rgb(83_49_201/0.22)]">
-                <div className="rounded-full bg-white p-1.5">
+                <div className="bg-card rounded-full p-1.5">
                   <Photo alt="" className="size-[136px]" slot={stepPhotos[i]!} />
                 </div>
               </div>
@@ -149,7 +149,7 @@ const leadBars = [
 ];
 
 export const Testimonials = () => (
-  <section className="bg-[#F8FAFC] py-24 sm:py-32" id="testimonials">
+  <section className="bg-soft py-24 sm:py-32" id="testimonials">
     <Container>
       <SectionHeading
         eyebrow="What clients say"
@@ -162,7 +162,7 @@ export const Testimonials = () => (
       <div className="grid gap-6 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
           <Card className="grid h-full gap-8 rounded-3xl border border-border p-6 sm:p-8 md:grid-cols-2">
-            <div className="from-ink rounded-2xl bg-gradient-to-br to-[#2a1d6b] p-5 text-white">
+            <div className="bl-deep-grad bl-on-brand rounded-2xl p-5 text-white">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-white/80">Lead Growth</span>
                 <Chip className="bg-emerald-400/20 text-emerald-300" size="sm">

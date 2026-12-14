@@ -73,7 +73,7 @@ const Grid = ({kind}: {kind: Kind | null}) => (
       .filter((r) => !kind || r.kind === kind)
       .map((r, i) => (
         <Reveal key={r.title} as="article" className="flex" delay={(i % 3) * 80}>
-          <Card className="group flex w-full gap-4 rounded-[24px] border border-border bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_24px_50px_rgb(83_49_201/0.1)]">
+          <Card className="group bg-card flex w-full gap-4 rounded-[24px] border border-border p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_24px_50px_rgb(83_49_201/0.1)]">
             <div className="flex items-center justify-between">
               <IconTile icon={icons[r.kind]} index={Object.keys(icons).indexOf(r.kind)} />
               <Chip color={r.badge === "New" ? "accent" : "success"} size="sm" variant="soft">

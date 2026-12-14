@@ -97,7 +97,7 @@ const MiniFrame = ({children, className}: {children: ReactNode; className?: stri
 );
 
 const FlowNode = ({icon: Icon, label, tone}: {icon: typeof Check; label: string; tone: string}) => (
-  <div className="text-ink flex items-center gap-2 rounded-xl border border-border bg-white px-2.5 py-2 text-xs font-semibold whitespace-nowrap shadow-sm">
+  <div className="text-ink bg-card flex items-center gap-2 rounded-xl border border-border px-2.5 py-2 text-xs font-semibold whitespace-nowrap shadow-sm">
     <span className={cx("grid size-6 place-items-center rounded-md", tone)}>
       <Icon height={12} width={12} />
     </span>
@@ -139,11 +139,11 @@ const AutomationVisual = () => (
 
 const GeoVisual = () => (
   <MiniFrame>
-    <div className="text-body flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2.5 text-xs shadow-sm">
+    <div className="text-body bg-card flex items-center gap-2 rounded-full border border-border px-3.5 py-2.5 text-xs shadow-sm">
       <Magnifier className="text-muted" height={14} width={14} />
       best digital growth agency
     </div>
-    <div className="mt-3 rounded-xl border border-violet-200 bg-white/90 p-3 shadow-sm">
+    <div className="bg-card/90 mt-3 rounded-xl border border-violet-200 p-3 shadow-sm">
       <Chip className="mb-2 gap-1" color="accent" size="sm" variant="soft">
         <Sparkles height={11} width={11} /> AI Overview
       </Chip>
@@ -173,7 +173,7 @@ const GeoVisual = () => (
     </div>
     <ProgressBar
       aria-label="AI visibility"
-      className="mt-3 rounded-xl border border-border bg-white p-3"
+      className="bg-card mt-3 rounded-xl border border-border p-3"
       color="accent"
       size="sm"
       value={94}
@@ -305,7 +305,7 @@ const BentoCard = ({index, service}: {service: Service; index: number}) => {
 
   return (
     <Reveal as="article" className={cx("flex", span)} delay={(index % 3) * 90}>
-      <Card className="group flex w-full gap-7 overflow-visible rounded-[28px] border border-border bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_12px_32px_rgb(15_23_42/0.05)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(83_49_201/0.12)] sm:p-7">
+      <Card className="group bg-card flex w-full gap-7 overflow-visible rounded-[28px] border border-border p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_12px_32px_rgb(15_23_42/0.05)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(83_49_201/0.12)] sm:p-7">
         {visualFirst ? (
           <>
             <Visual />
@@ -325,7 +325,7 @@ const BentoCard = ({index, service}: {service: Service; index: number}) => {
 };
 
 export const Services = () => (
-  <section className="relative overflow-hidden bg-white py-24 sm:py-32" id="services">
+  <section className="bg-page relative overflow-hidden py-24 sm:py-32" id="services">
     <div
       aria-hidden="true"
       className="bl-orb top-40 -left-60 size-[520px] bg-violet-100 opacity-70"

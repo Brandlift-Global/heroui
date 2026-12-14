@@ -13,7 +13,7 @@ const Row = ({items, reverse}: {items: string[]; reverse?: boolean}) => (
         <li
           key={i}
           aria-hidden={i >= items.length || undefined}
-          className="text-ink flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap shadow-[0_1px_2px_rgb(15_23_42/0.04)]"
+          className="text-ink bg-card flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold whitespace-nowrap shadow-[0_1px_2px_rgb(15_23_42/0.04)]"
         >
           <span className="size-1.5 rounded-full bg-[linear-gradient(135deg,#6440E8,#A855F7)]" />
           {name}
@@ -27,7 +27,7 @@ export const Industries = () => {
   const half = Math.ceil(allIndustries.length / 2);
 
   return (
-    <section className="bg-white py-24 sm:py-32" id="industries">
+    <section className="bg-page py-24 sm:py-32" id="industries">
       <Container>
         <SectionHeading
           eyebrow="Industries"
@@ -51,7 +51,7 @@ export const Industries = () => {
                   slot={ind.photo}
                 />
                 <div className="absolute inset-0 rounded-[22px] bg-gradient-to-t from-[#140c38]/90 via-[#140c38]/25 to-transparent" />
-                <span className="text-ink absolute top-3 right-3 grid size-9 translate-y-1 place-items-center rounded-full bg-white/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="text-ink bg-card/90 absolute top-3 right-3 grid size-9 translate-y-1 place-items-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowUpRight height={16} width={16} />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">

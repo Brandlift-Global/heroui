@@ -107,8 +107,8 @@ const Branding = () => (
             <Card
               className={
                 i === 0
-                  ? "relative flex w-full gap-5 overflow-hidden rounded-[28px] border-0 bg-[linear-gradient(145deg,#1e1452,#4326a0_60%,#6440e8)] p-8 text-white sm:p-10"
-                  : "flex w-full gap-5 rounded-[28px] border border-border bg-white p-8 sm:p-10"
+                  ? "bl-deep-grad bl-on-brand relative flex w-full gap-5 overflow-hidden rounded-[28px] border-0 p-8 text-white sm:p-10"
+                  : "bg-card flex w-full gap-5 rounded-[28px] border border-border p-8 sm:p-10"
               }
             >
               {i === 0 ? (
@@ -141,7 +141,9 @@ const Branding = () => (
               <CheckList className="relative" dark={i === 0} items={p.list} />
               <div className="relative mt-auto pt-2">
                 <LinkButton
-                  className={i === 0 ? "!text-ink rounded-xl !bg-white !bg-none" : "rounded-xl"}
+                  className={
+                    i === 0 ? "rounded-xl !bg-white !bg-none !text-slate-900" : "rounded-xl"
+                  }
                   href="/contact/"
                   variant={i === 0 ? "primary" : "outline"}
                 >

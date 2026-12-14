@@ -7,6 +7,7 @@ import {Shell} from "./layout/shell";
 import {bindMailLinks} from "./mail";
 import {loaders} from "./pages/load";
 import {pages} from "./pages/registry";
+import {initTheme} from "./theme";
 import {SlotProvider, readSlots} from "./wp";
 
 import "./styles.css";
@@ -34,4 +35,5 @@ const boot = async () => {
 };
 
 bindMailLinks();
+initTheme();
 void boot();

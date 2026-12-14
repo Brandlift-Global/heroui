@@ -3,6 +3,7 @@ import {Chip, ProgressBar} from "@heroui/react";
 
 import {LOGO_URL} from "../data";
 import {MAIL_FALLBACK} from "../mail";
+import {ThemeToggle} from "../theme";
 import {LinkButton} from "../ui";
 
 const notes = [
@@ -38,18 +39,21 @@ const Maintenance = () => (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8">
       <img
         alt="BrandLift Global"
-        className="bl-enter h-8 w-auto brightness-0 invert sm:h-9"
+        className="bl-logo bl-enter h-8 w-auto sm:h-9"
         height={36}
         src={LOGO_URL}
         width={260}
       />
-      <a
-        className="bl-enter hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold !text-white/85 no-underline transition-colors hover:bg-white/10 sm:flex"
-        data-bl-mail="Website enquiry"
-        href={MAIL_FALLBACK}
-      >
-        <Envelope height={15} width={15} /> Email us
-      </a>
+      <div className="bl-enter flex items-center gap-2">
+        <a
+          className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold !text-white/85 no-underline transition-colors hover:bg-white/10 sm:flex"
+          data-bl-mail="Website enquiry"
+          href={MAIL_FALLBACK}
+        >
+          <Envelope height={15} width={15} /> Email us
+        </a>
+        <ThemeToggle tone="onDark" />
+      </div>
     </header>
 
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-7 px-6 py-16 text-center">
@@ -69,10 +73,7 @@ const Maintenance = () => (
         className="bl-enter text-[2.6rem] leading-[1.05] font-extrabold tracking-[-0.04em] text-white sm:text-[4.25rem]"
         style={{animationDelay: "80ms"}}
       >
-        We&apos;re upgrading{" "}
-        <span className="bg-[linear-gradient(120deg,#c4b5fd,#a78bfa_45%,#f0abfc)] bg-clip-text text-transparent">
-          our site
-        </span>
+        We&apos;re upgrading <span className="bl-hero-grad">our site</span>
       </h1>
 
       <p

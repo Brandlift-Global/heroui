@@ -32,6 +32,8 @@
 @import "@heroui/styles/components/drawer.css" layer(components);
 @import "@heroui/styles/components/popover.css" layer(components);
 @import "@heroui/styles/components/select.css" layer(components);
+@import "@heroui/styles/components/toggle-button.css" layer(components);
+@import "@heroui/styles/components/switch.css" layer(components);
 
 @source "../../../packages/react/src";
 @source not "../../../packages/react/src/**/*.stories.tsx";
@@ -58,9 +60,13 @@
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Theme tokens: utilities read these variables, so one switch on <html> restyles every page. */
 @theme inline {
-  --color-ink: #0f172a;
-  --color-body: #334155;
+  --color-ink: var(--bl-ink);
+  --color-body: var(--bl-body);
+  --color-page: var(--bl-page);
+  --color-soft: var(--bl-soft);
+  --color-card: var(--bl-card);
   --color-brand: #6440e8;
   --color-brand-2: #7c3aed;
   --color-brand-soft: #eef0fe;
@@ -80,6 +86,122 @@
   --surface-secondary: #f8fafc;
   --radius: 0.75rem;
   --bl-grad: linear-gradient(135deg, #6440e8 0%, #7c3aed 100%);
+
+  --bl-page: #ffffff;
+  --bl-soft: #f8fafc;
+  --bl-card: #ffffff;
+  --bl-ink: #0f172a;
+  --bl-body: #334155;
+  --bl-grid-line: rgb(15 23 42 / 0.05);
+  --bl-glass: rgb(255 255 255 / 0.82);
+  --bl-glass-edge: rgb(255 255 255 / 0.7);
+  --bl-tint: #eef0fe;
+  --bl-accent-ink: #6440e8;
+  --bl-text-grad: linear-gradient(135deg, #0f172a 0%, #3b1f8e 45%, #7c3aed 80%, #a855f7 100%);
+  --bl-hero-grad: linear-gradient(120deg, #6440e8, #8b5cf6 45%, #c026d3);
+  /* Brand bands (CTA, audit card): vivid violet in light, deep violet in dark. */
+  --bl-deep-grad: linear-gradient(135deg, #5b34e0 0%, #6d3df0 50%, #9b5cf6 100%);
+  --bl-photo-veil: linear-gradient(
+    100deg,
+    rgb(76 42 200 / 0.94) 0%,
+    rgb(100 64 232 / 0.86) 45%,
+    rgb(168 85 247 / 0.55) 100%
+  );
+  color-scheme: light;
+}
+
+/* ---------- dark theme (html[data-theme="dark"], also .dark for HeroUI) ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bl-page: #0a0819;
+  --bl-soft: #0f0c23;
+  --bl-card: #16122f;
+  --bl-ink: #f3f1ff;
+  --bl-body: #c6c2dc;
+  --bl-grid-line: rgb(255 255 255 / 0.05);
+  --bl-glass: rgb(22 18 47 / 0.82);
+  --bl-glass-edge: rgb(255 255 255 / 0.08);
+  --bl-tint: rgb(139 92 246 / 0.16);
+  --bl-accent-ink: #a78bfa;
+  --bl-text-grad: linear-gradient(135deg, #f3f1ff 0%, #c4b5fd 45%, #a78bfa 75%, #e879f9 100%);
+  --bl-hero-grad: linear-gradient(120deg, #c4b5fd, #a78bfa 45%, #f0abfc);
+  --bl-deep-grad: linear-gradient(135deg, #1e1452 0%, #4326a0 55%, #6440e8 100%);
+  --bl-photo-veil: linear-gradient(
+    100deg,
+    rgb(20 12 56 / 0.96) 0%,
+    rgb(46 26 130 / 0.9) 45%,
+    rgb(100 64 232 / 0.55) 100%
+  );
+
+  /* HeroUI tokens, tuned to the brand violet instead of neutral gray. */
+  --background: #0a0819;
+  --foreground: #f3f1ff;
+  --muted: #9d98b8;
+  --border: #2a2547;
+  --separator: #231e3d;
+  --surface: #16122f;
+  --surface-secondary: #1c1739;
+  --surface-tertiary: #221c44;
+  --overlay: #1a1536;
+  --default: #241e46;
+  --default-foreground: #f3f1ff;
+  --field-background: #1a1536;
+  --field-border: #2f2950;
+  --accent: #7c5cff;
+  --focus: #9b84ff;
+  --link: #c4b5fd;
+
+  /* Light pastel tints become translucent glows; dark text shades become light. */
+  --color-slate-50: #15122c;
+  --color-slate-100: #1c1838;
+  --color-slate-200: #29244a;
+  --color-slate-300: #3a3460;
+  --color-slate-400: #8f8aad;
+  --color-slate-600: #b9b5d0;
+  --color-violet-50: rgb(139 92 246 / 0.1);
+  --color-violet-100: rgb(139 92 246 / 0.18);
+  --color-violet-700: #c4b5fd;
+  --color-indigo-50: rgb(99 102 241 / 0.1);
+  --color-indigo-100: rgb(99 102 241 / 0.18);
+  --color-indigo-600: #a5b4fc;
+  --color-emerald-50: rgb(16 185 129 / 0.1);
+  --color-emerald-100: rgb(16 185 129 / 0.18);
+  --color-emerald-600: #34d399;
+  --color-sky-100: rgb(14 165 233 / 0.18);
+  --color-sky-600: #7dd3fc;
+  --color-amber-50: rgb(245 158 11 / 0.1);
+  --color-amber-100: rgb(245 158 11 / 0.18);
+  --color-amber-600: #fbbf24;
+  --color-fuchsia-50: rgb(217 70 239 / 0.1);
+  --color-fuchsia-100: rgb(217 70 239 / 0.18);
+  --color-fuchsia-600: #f0abfc;
+  --color-blue-50: rgb(59 130 246 / 0.1);
+  --color-blue-100: rgb(59 130 246 / 0.18);
+  --color-blue-600: #93c5fd;
+}
+
+/*
+ * Light theme is fully light: sections designed as dark bands become soft violet bands.
+ * Their markup uses white text/overlays, so inside them "white" reads as ink and the pale
+ * accent shades read as their deep counterparts. `.bl-on-brand` restores true white.
+ */
+html:not([data-theme="dark"]) .bl-noise-dark {
+  --color-white: #0f172a;
+  --color-violet-200: #6d28d9;
+  --color-violet-300: #7c3aed;
+  --color-violet-400: #7c3aed;
+  --color-indigo-300: #4f46e5;
+  --color-emerald-300: #059669;
+  --color-fuchsia-200: #c026d3;
+  --color-fuchsia-300: #c026d3;
+  --color-amber-400: #d97706;
+  --color-rose-400: #e11d48;
+  --color-slate-200: #334155;
+  --bl-grid-line: rgb(76 42 200 / 0.07);
+}
+
+html:not([data-theme="dark"]) .bl-on-brand {
+  --color-white: #ffffff;
 }
 
 html {
@@ -120,7 +242,7 @@ body {
 }
 
 .bl-grad-text {
-  background: linear-gradient(135deg, #0f172a 0%, #3b1f8e 45%, #7c3aed 80%, #a855f7 100%);
+  background: var(--bl-text-grad);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -130,6 +252,13 @@ body {
 
 .bl-accent-text {
   background: var(--bl-grad);
+}
+
+html[data-theme="dark"] .bl-accent-text {
+  background-image: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+}
+
+.bl-accent-text {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -137,8 +266,8 @@ body {
 
 .bl-grid-bg {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--bl-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bl-grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
 }
@@ -152,12 +281,49 @@ body {
   animation: bl-float 14s ease-in-out infinite;
 }
 
+html[data-theme="dark"] .bl-orb {
+  opacity: 0.22;
+}
+
 .bl-glass {
-  background: rgb(255 255 255 / 0.82);
+  background: var(--bl-glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid var(--bl-glass-edge);
   box-shadow: 0 18px 40px rgb(15 23 42 / 0.12);
+}
+
+.bl-hero-grad {
+  background: var(--bl-hero-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bl-deep-grad {
+  background: var(--bl-deep-grad);
+}
+
+.bl-photo-veil {
+  background: var(--bl-photo-veil);
+}
+
+/* Logo: dark wordmark on light; inverted with the violet mark's hue kept on dark. */
+html[data-theme="dark"] .bl-logo {
+  filter: invert(1) hue-rotate(180deg) brightness(1.15);
+}
+
+/* Theme toggle shows the icon for the theme you would switch to. */
+.bl-theme-icon--sun {
+  display: none;
+}
+
+html[data-theme="dark"] .bl-theme-icon--sun {
+  display: block;
+}
+
+html[data-theme="dark"] .bl-theme-icon--moon {
+  display: none;
 }
 
 .bl-marquee {
@@ -287,14 +453,20 @@ body {
 
 .bl-noise-dark {
   background:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgb(124 58 237 / 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgb(100 64 232 / 0.12), transparent 60%), #f5f3ff;
+}
+
+html[data-theme="dark"] .bl-noise-dark {
+  background:
     radial-gradient(ellipse 80% 60% at 15% 0%, rgb(124 58 237 / 0.35), transparent 60%),
     radial-gradient(ellipse 70% 60% at 100% 100%, rgb(100 64 232 / 0.3), transparent 60%), #0b0820;
 }
 
 .bl-grid-dark {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--bl-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bl-grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
 }
@@ -358,7 +530,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 1.5rem;
-  background: #fff;
+  background: var(--bl-card);
   color: inherit;
   text-decoration: none;
   box-shadow:
@@ -383,7 +555,7 @@ body {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, #eef0fe, #f5f3ff);
+  background: linear-gradient(135deg, var(--bl-tint), var(--bl-soft));
 }
 
 .bl-post-card__media img {
@@ -426,11 +598,11 @@ body {
 
 .bl-post-card__cat {
   border-radius: 999px;
-  background: #eef0fe;
+  background: var(--bl-tint);
   padding: 0.2rem 0.65rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #6440e8;
+  color: var(--bl-accent-ink);
 }
 
 .bl-post-card__title {
@@ -440,7 +612,7 @@ body {
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: var(--bl-ink);
 }
 
 .bl-post-card__excerpt {
@@ -455,7 +627,7 @@ body {
   padding-top: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #6440e8;
+  color: var(--bl-accent-ink);
 }
 
 .bl-empty {
@@ -469,7 +641,7 @@ body {
 .bl-prose {
   font-size: 1.0625rem;
   line-height: 1.8;
-  color: #334155;
+  color: var(--bl-body);
 }
 
 .bl-prose > * + * {
@@ -481,7 +653,7 @@ body {
   font-size: 1.6rem;
   font-weight: 800;
   line-height: 1.25;
-  color: #0f172a;
+  color: var(--bl-ink);
   scroll-margin-top: 110px;
 }
 
@@ -490,7 +662,7 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.35;
-  color: #0f172a;
+  color: var(--bl-ink);
 }
 
 .bl-prose :where(h2, h3) + * {
@@ -498,7 +670,7 @@ body {
 }
 
 .bl-prose :where(a) {
-  color: #6440e8;
+  color: var(--bl-accent-ink);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: rgb(100 64 232 / 0.35);
@@ -510,7 +682,7 @@ body {
 }
 
 .bl-prose :where(strong) {
-  color: #0f172a;
+  color: var(--bl-ink);
 }
 
 .bl-prose :where(ul, ol) {
@@ -530,16 +702,16 @@ body {
 }
 
 .bl-prose :where(li)::marker {
-  color: #6440e8;
+  color: var(--bl-accent-ink);
 }
 
 .bl-prose :where(blockquote) {
   border-left: 3px solid #6440e8;
   border-radius: 0 1rem 1rem 0;
-  background: #f5f3ff;
+  background: var(--bl-tint);
   padding: 1rem 1.25rem;
   font-style: italic;
-  color: #1e1b4b;
+  color: var(--bl-ink);
 }
 
 .bl-prose :where(img, figure) {
@@ -586,11 +758,11 @@ body {
   align-items: center;
   border: 1px solid rgb(15 23 42 / 0.1);
   border-radius: 999px;
-  background: #fff;
+  background: var(--bl-card);
   padding: 0.4rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--bl-body);
   text-decoration: none;
   transition:
     color 0.2s ease,
@@ -600,7 +772,7 @@ body {
 
 .bl-chip-link:hover {
   border-color: rgb(100 64 232 / 0.35);
-  color: #6440e8;
+  color: var(--bl-accent-ink);
 }
 
 .bl-chip-link[aria-current="page"] {
@@ -616,16 +788,16 @@ body {
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 0.85rem;
-  background: #fff;
+  background: var(--bl-card);
   padding: 0 0.85rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--bl-body);
   text-decoration: none;
 }
 
 .bl-pagination a.page-numbers:hover {
   border-color: rgb(100 64 232 / 0.35);
-  color: #6440e8;
+  color: var(--bl-accent-ink);
 }
 
 .bl-pagination .page-numbers.current {

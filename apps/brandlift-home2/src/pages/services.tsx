@@ -47,7 +47,7 @@ const Services = () => (
           <Reveal key={s.num} as="article">
             <Card
               className={cx(
-                "grid items-center gap-8 overflow-visible rounded-[32px] border border-border bg-white p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_rgb(15_23_42/0.05)] sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-10",
+                "bg-card grid items-center gap-8 overflow-visible rounded-[32px] border border-border p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_rgb(15_23_42/0.05)] sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-10",
               )}
             >
               <a
@@ -108,7 +108,7 @@ const Services = () => (
         }
       />
       <Reveal className="mx-auto max-w-3xl">
-        <div className="overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_14px_40px_rgb(15_23_42/0.06)]">
+        <div className="bg-card overflow-hidden rounded-[24px] border border-border shadow-[0_14px_40px_rgb(15_23_42/0.06)]">
           <div className="grid grid-cols-[1.3fr_1fr_1fr] gap-3 border-b border-border bg-slate-50/80 px-6 py-3.5 text-[11px] font-bold tracking-[0.08em] text-muted uppercase">
             <span>What you get</span>
             <span>Juggling vendors</span>

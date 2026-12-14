@@ -94,7 +94,7 @@ const Geo = () => (
     <PageHero
       aside={
         <PhotoAside alt="Phone showing an AI chat assistant" slot="pg-geo">
-          <Card className="absolute -bottom-10 -left-4 w-[290px] gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-[0_30px_60px_-20px_rgb(30_20_82/0.35)] sm:-left-16">
+          <Card className="bg-card absolute -bottom-10 -left-4 w-[290px] gap-3 rounded-2xl border border-border p-4 shadow-[0_30px_60px_-20px_rgb(30_20_82/0.35)] sm:-left-16">
             <div className="flex items-center justify-between">
               <Chip className="gap-1" color="accent" size="sm" variant="soft">
                 <Sparkles height={11} width={11} /> Example AI answer
@@ -211,7 +211,7 @@ const Geo = () => (
       <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
         {engines.map((e, i) => (
           <Reveal key={e} as="li" delay={i * 70}>
-            <div className="flex items-center gap-3 rounded-2xl border border-border bg-white px-6 py-4 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_18px_40px_rgb(83_49_201/0.1)]">
+            <div className="bg-card flex items-center gap-3 rounded-2xl border border-border px-6 py-4 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_18px_40px_rgb(83_49_201/0.1)]">
               <span className="font-display grid size-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#6440E8,#A855F7)] text-base font-extrabold text-white">
                 {e[0]}
               </span>

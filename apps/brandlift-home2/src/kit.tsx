@@ -65,8 +65,8 @@ export const Heading = ({
 
 const tones = {
   dark: "bl-noise-dark text-white",
-  soft: "bg-[#F8FAFC]",
-  white: "bg-white",
+  soft: "bg-soft",
+  white: "bg-page",
 } as const;
 
 export const Section = ({
@@ -112,7 +112,7 @@ export const PageHero = ({
   aside?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
+  <section className="bg-soft relative isolate overflow-hidden">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
       <div className="bl-orb top-[-20%] left-[-8%] size-[440px] bg-violet-300" />
@@ -171,7 +171,7 @@ export const PageHero = ({
             ) : null}
             {secondary ? (
               <LinkButton
-                className="h-13 rounded-2xl border-[1.5px] bg-white/70 px-7 text-[15px] backdrop-blur hover:border-accent hover:text-accent"
+                className="bg-card/70 h-13 rounded-2xl border-[1.5px] px-7 text-[15px] backdrop-blur hover:border-accent hover:text-accent"
                 href={secondary.href}
                 size="lg"
                 variant="outline"
@@ -236,7 +236,7 @@ export const FeatureGrid = ({cols = 3, items}: {items: Feature[]; cols?: 2 | 3 |
   >
     {items.map((f, i) => (
       <Reveal key={f.title} className="flex" delay={(i % cols) * 80}>
-        <Card className="group flex w-full gap-4 rounded-[24px] border border-border bg-white p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_24px_50px_rgb(83_49_201/0.1)]">
+        <Card className="group bg-card flex w-full gap-4 rounded-[24px] border border-border p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_24px_50px_rgb(83_49_201/0.1)]">
           <div className="flex items-center justify-between">
             {f.icon ? <IconTile icon={f.icon} index={i} /> : null}
             {f.kicker ? (
@@ -314,7 +314,7 @@ export const Steps = ({items}: {items: Step[]}) => (
     />
     {items.map((s, i) => (
       <Reveal key={s.title} as="li" className="relative flex" delay={i * 90}>
-        <Card className="flex w-full gap-4 rounded-[24px] border border-border bg-white p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04)]">
+        <Card className="bg-card flex w-full gap-4 rounded-[24px] border border-border p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04)]">
           <span className="font-display grid size-16 place-items-center rounded-2xl bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-2xl font-extrabold text-white shadow-[0_12px_28px_rgb(100_64_232/0.3)] ring-8 ring-white">
             {String(i + 1).padStart(2, "0")}
           </span>
@@ -349,7 +349,7 @@ export const StatGrid = ({className, items}: {items: Stat[]; className?: string}
   >
     {items.map((s, i) => (
       <Reveal key={s.label} className="flex" delay={i * 90}>
-        <div className="flex w-full flex-col-reverse gap-2 bg-[#0e0a26]/80 px-8 py-10 backdrop-blur">
+        <div className="bg-card/80 flex w-full flex-col-reverse gap-2 px-8 py-10 backdrop-blur">
           <dt className="text-sm font-semibold text-white/65">{s.label}</dt>
           <dd className="font-display bg-gradient-to-br from-white to-violet-300 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent">
             <CountUp value={s.value} />
@@ -443,10 +443,10 @@ export const CtaBanner = ({
   secondary?: Cta;
   points?: string[];
 }) => (
-  <section className="bg-white py-24 sm:py-28">
+  <section className="bg-page py-24 sm:py-28">
     <Container>
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1e1452_0%,#4326a0_45%,#6440e8_80%,#7c3aed_100%)] px-6 py-16 text-center text-white sm:px-12 lg:py-20">
+        <div className="bl-deep-grad bl-on-brand relative isolate overflow-hidden rounded-[32px] px-6 py-16 text-center text-white sm:px-12 lg:py-20">
           <div aria-hidden="true" className="absolute inset-0 -z-10">
             <div className="bl-grid-dark absolute inset-0" />
             <div className="bl-orb top-[-40%] right-[5%] size-[380px] bg-fuchsia-500/50" />
@@ -461,7 +461,7 @@ export const CtaBanner = ({
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/80">{lead}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <LinkButton
-              className="!text-ink h-13 rounded-2xl !bg-white !bg-none px-7 !shadow-[0_10px_30px_rgb(0_0_0/0.2)]"
+              className="h-13 rounded-2xl !bg-white !bg-none px-7 !text-slate-900 !shadow-[0_10px_30px_rgb(0_0_0/0.2)]"
               href={primary.href}
               size="lg"
             >

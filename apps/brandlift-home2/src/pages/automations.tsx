@@ -100,7 +100,7 @@ const Automations = () => (
               {flow.map((step, i) => (
                 <li key={step.label} className="flex flex-col">
                   <div
-                    className="bl-enter text-ink flex items-center gap-2.5 rounded-xl bg-white/90 px-2.5 py-2 text-xs font-semibold shadow-sm"
+                    className="bl-enter text-ink bg-card/90 flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold shadow-sm"
                     style={{animationDelay: `${500 + i * 250}ms`}}
                   >
                     <span className={cx("grid size-6 place-items-center rounded-md", step.tone)}>

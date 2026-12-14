@@ -11,7 +11,7 @@ const quick = [
 ];
 
 const NotFound = () => (
-  <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
+  <section className="bg-soft relative isolate overflow-hidden">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
       <div className="bl-orb top-[-20%] left-[10%] size-[460px] bg-violet-300" />
@@ -51,7 +51,7 @@ const NotFound = () => (
         {[...servicesMenu, ...quick].map((l) => (
           <a
             key={l.href}
-            className="text-body rounded-full border border-black/10 bg-white px-4 py-1.5 text-sm font-medium transition-colors hover:border-accent/30 hover:text-accent"
+            className="text-body bg-card rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-accent/30 hover:text-accent"
             href={l.href}
           >
             {l.label}

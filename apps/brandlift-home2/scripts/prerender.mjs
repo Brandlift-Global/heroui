@@ -12,7 +12,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/wp-content/uploads/bl-site/";
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
-const {pages, render} = await import(pathToFileURL(join(dist, "server/entry-server.js")).href);
+const {THEME_BOOT_SCRIPT, pages, render} = await import(
+  pathToFileURL(join(dist, "server/entry-server.js")).href
+);
 
 const entry = manifest["src/entry-client.tsx"];
 // cssCodeSplit:false emits one stylesheet that the manifest files under "style.css".
@@ -33,6 +35,9 @@ const collect = (key, seen = new Set()) => {
 };
 
 const shared = [
+  // Theme first, before any styles, so the first paint already uses the right colors.
+  `<meta name="color-scheme" content="light dark">`,
+  `<script>${THEME_BOOT_SCRIPT}</script>`,
   ...fonts.map(
     (f) => `<link rel="preload" href="${base}${f}" as="font" type="font/woff2" crossorigin>`,
   ),

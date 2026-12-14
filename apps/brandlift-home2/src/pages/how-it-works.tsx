@@ -110,7 +110,7 @@ const HowItWorks = () => (
             <span className="font-display relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-xl font-extrabold text-white shadow-[0_12px_28px_rgb(100_64_232/0.3)] ring-8 ring-white sm:size-[72px] sm:text-2xl">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <div className="flex-1 rounded-[24px] border border-border bg-white p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-shadow hover:shadow-[0_24px_50px_rgb(83_49_201/0.08)] sm:p-8">
+            <div className="bg-card flex-1 rounded-[24px] border border-border p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-shadow hover:shadow-[0_24px_50px_rgb(83_49_201/0.08)] sm:p-8">
               <p className="text-xs font-bold tracking-[0.12em] text-accent uppercase">
                 Step {i + 1}
               </p>

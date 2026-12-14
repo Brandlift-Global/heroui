@@ -17,7 +17,7 @@ export const Shell = ({
   ) : (
     <>
       <a
-        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-xl bg-white px-4 py-2 text-sm font-bold text-accent shadow-lg focus:translate-y-0"
+        className="bg-card fixed top-3 left-3 z-[100] -translate-y-24 rounded-xl px-4 py-2 text-sm font-bold text-accent shadow-lg focus:translate-y-0"
         href="#main"
       >
         Skip to content

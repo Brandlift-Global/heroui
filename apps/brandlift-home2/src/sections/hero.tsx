@@ -29,7 +29,7 @@ export const Stars = ({size = 14}: {size?: number}) => (
 );
 
 export const Hero = () => (
-  <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
+  <section className="bg-soft relative isolate overflow-hidden">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
       <div className="bl-orb top-[-12%] left-[-10%] size-[460px] bg-violet-300" />
@@ -84,7 +84,7 @@ export const Hero = () => (
             Get your free audit <ArrowRight height={16} width={16} />
           </LinkButton>
           <LinkButton
-            className="h-14 rounded-2xl border-[1.5px] bg-white/70 px-7 text-[15px] backdrop-blur hover:border-accent hover:text-accent"
+            className="bg-card/70 h-14 rounded-2xl border-[1.5px] px-7 text-[15px] backdrop-blur hover:border-accent hover:text-accent"
             href="/how-it-works/"
             size="lg"
             variant="outline"
@@ -99,7 +99,7 @@ export const Hero = () => (
                 key={slot}
                 alt=""
                 className={cx(
-                  "size-11 rounded-full bg-white p-[2px] shadow-[0_4px_12px_rgb(15_23_42/0.14)]",
+                  "bg-card size-11 rounded-full p-[2px] shadow-[0_4px_12px_rgb(15_23_42/0.14)]",
                   i > 0 && "-ml-3",
                 )}
                 slot={slot}
@@ -142,7 +142,7 @@ export const Hero = () => (
 
         <div className="absolute -bottom-12 -left-3 sm:-left-12">
           <div className="rounded-full bg-[conic-gradient(from_200deg,#6440E8,#A855F7,#EC4899,#6440E8)] p-[3px] shadow-[0_20px_40px_rgb(83_49_201/0.3)]">
-            <div className="rounded-full bg-white p-1.5">
+            <div className="bg-card rounded-full p-1.5">
               <Photo
                 alt="Business owner reviewing results on a laptop"
                 className="size-28 sm:size-40"
@@ -151,7 +151,7 @@ export const Hero = () => (
             </div>
           </div>
           <span className="absolute right-1 bottom-2 flex items-center gap-1.5 rounded-full border-2 border-white bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-md sm:right-3 sm:bottom-4">
-            <span className="size-1.5 animate-pulse rounded-full bg-white" />
+            <span className="bg-card size-1.5 animate-pulse rounded-full" />
             Live
           </span>
         </div>
@@ -197,7 +197,7 @@ export const Hero = () => (
 const brandIcons = [Cpu, Target, Layers, Thunderbolt, Database, Globe, ChartColumn, Rocket];
 
 export const TrustedBy = () => (
-  <section aria-label="Trusted by growing brands" className="border-y border-border bg-white py-10">
+  <section aria-label="Trusted by growing brands" className="bg-page border-y border-border py-10">
     <Container className="flex flex-col items-center gap-6 md:flex-row md:gap-10">
       <p className="shrink-0 text-xs font-bold tracking-[0.12em] text-muted uppercase">
         Trusted by growing brands

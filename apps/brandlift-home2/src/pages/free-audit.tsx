@@ -149,7 +149,7 @@ const FreeAudit = () => (
           />
         </div>
         <Reveal>
-          <Card className="rounded-[32px] border-0 bg-white p-6 shadow-[0_30px_80px_rgb(0_0_0/0.35)] sm:p-9">
+          <Card className="bg-card rounded-[32px] border-0 p-6 shadow-[0_30px_80px_rgb(0_0_0/0.35)] sm:p-9">
             <LeadForm kind="audit" />
           </Card>
         </Reveal>
