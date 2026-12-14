@@ -1,11 +1,22 @@
+import type {PageKey} from "./pages/registry";
+
 import {StrictMode} from "react";
 import {renderToString} from "react-dom/server";
 
-import {App} from "./app";
+import {Shell} from "./layout/shell";
+import {loaders} from "./pages/load";
+import {pages} from "./pages/registry";
 
-export const render = () =>
-  renderToString(
+export {pages};
+
+export const render = async (key: PageKey) => {
+  const {default: Page} = await loaders[key]();
+
+  return renderToString(
     <StrictMode>
-      <App />
+      <Shell path={pages[key].path}>
+        <Page />
+      </Shell>
     </StrictMode>,
   );
+};

@@ -1,12 +1,11 @@
 {
-  "name": "@brandlift/home2",
+  "name": "@brandlift/site",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5180",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 5181",
+    "serve": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

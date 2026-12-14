@@ -1,8 +1,11 @@
+import type {PhotoSlot} from "./data";
 import type {ButtonVariants} from "@heroui/react";
 import type {ComponentProps, ReactNode} from "react";
 
 import {Chip, buttonVariants} from "@heroui/react";
 import {useEffect, useRef, useState} from "react";
+
+import {photos} from "./data";
 
 export const cx = (...parts: Array<string | false | null | undefined>) =>
   parts.filter(Boolean).join(" ");
@@ -102,3 +105,97 @@ export const SocialIcon = ({name}: {name: string}) => (
     <path d={socialPaths[name]} />
   </svg>
 );
+
+export const photoUrl = (slot: PhotoSlot) => `${import.meta.env.BASE_URL}img/${slot}.webp`;
+
+/** Pre-cropped, pre-masked photo: the file already has its final shape, so no object-fit games. */
+export const Photo = ({
+  alt,
+  className,
+  priority,
+  slot,
+}: {
+  slot: PhotoSlot;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) => {
+  const [w, h] = photos[slot];
+
+  return (
+    <img
+      alt={alt}
+      className={cx("bl-photo", className)}
+      decoding="async"
+      draggable={false}
+      fetchPriority={priority ? "high" : undefined}
+      height={h}
+      loading={priority ? "eager" : "lazy"}
+      src={photoUrl(slot)}
+      width={w}
+    />
+  );
+};
+
+const splitValue = (value: string) => {
+  const m = value.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+
+  return m
+    ? {decimals: m[2]!.split(".")[1]?.length ?? 0, n: Number(m[2]), prefix: m[1]!, suffix: m[3]!}
+    : null;
+};
+
+/** Counts up once when scrolled into view; SSR and no-JS render the final value. */
+export const CountUp = ({className, value}: {value: string; className?: string}) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(value);
+
+  useEffect(() => {
+    const parts = splitValue(value);
+    const el = ref.current;
+
+    if (!parts || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const {decimals, n, prefix, suffix} = parts;
+    let raf = 0;
+    let armed = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          if (!armed) {
+            armed = true;
+            setShown(`${prefix}${(0).toFixed(decimals)}${suffix}`);
+          }
+
+          return;
+        }
+        io.disconnect();
+        if (!armed) return;
+        const start = performance.now();
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - start) / 1400);
+          const eased = 1 - Math.pow(1 - p, 3);
+
+          setShown(`${prefix}${(n * eased).toFixed(decimals)}${suffix}`);
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+
+        raf = requestAnimationFrame(tick);
+      },
+      {threshold: 0.4},
+    );
+
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className={className}>
+      {shown}
+    </span>
+  );
+};

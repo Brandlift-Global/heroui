@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ArrowUp,
   ChartColumn,
+  CirclePlay,
   Cpu,
   Database,
   Globe,
@@ -11,113 +12,182 @@ import {
   Target,
   Thunderbolt,
 } from "@gravity-ui/icons";
-import {Avatar, AvatarGroup, Chip} from "@heroui/react";
+import {Chip} from "@heroui/react";
 
-import {HERO_IMAGE_URL, trustedBrands} from "../data";
-import {Container, Eyebrow, LinkButton} from "../ui";
+import {trustedBrands} from "../data";
+import {Container, Eyebrow, LinkButton, Photo, cx} from "../ui";
 
 const activityBars = [40, 72, 88, 58, 76, 52, 32];
-const trustAvatars = [68, 47, 12];
+const avatars = ["avatar-1", "avatar-2", "avatar-3", "avatar-4"] as const;
+
+export const Stars = ({size = 14}: {size?: number}) => (
+  <span aria-hidden="true" className="flex text-amber-400">
+    {Array.from({length: 5}, (_, i) => (
+      <StarFill key={i} height={size} width={size} />
+    ))}
+  </span>
+);
 
 export const Hero = () => (
   <section className="relative isolate overflow-hidden bg-[#F8FAFC]">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
-      <div className="bl-orb top-[-10%] left-[-8%] size-[420px] bg-violet-300" />
+      <div className="bl-orb top-[-12%] left-[-10%] size-[460px] bg-violet-300" />
       <div
-        className="bl-orb top-[20%] right-[-10%] size-[460px] bg-indigo-300"
+        className="bl-orb top-[18%] right-[-12%] size-[520px] bg-indigo-300"
         style={{animationDelay: "-5s"}}
       />
       <div
-        className="bl-orb bottom-[-20%] left-[35%] size-[380px] bg-fuchsia-200"
+        className="bl-orb bottom-[-25%] left-[30%] size-[420px] bg-fuchsia-200"
         style={{animationDelay: "-9s"}}
       />
     </div>
 
-    <Container className="grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-28">
-      <div className="flex flex-col items-start gap-6">
-        <Eyebrow>Your growth partner</Eyebrow>
-        <h1 className="bl-grad-text text-4xl leading-[1.12] font-extrabold sm:text-5xl lg:text-[3.6rem]">
-          We build brands, websites &amp; automations that grow your business
+    <Container className="grid items-center gap-20 pt-14 pb-24 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-24 lg:pb-32">
+      <div className="flex flex-col items-start gap-7">
+        <div className="bl-enter">
+          <Eyebrow>Your growth partner</Eyebrow>
+        </div>
+        <h1
+          className="bl-enter text-ink text-[2.5rem] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[4rem]"
+          style={{animationDelay: "80ms"}}
+        >
+          We build brands, websites &amp; automations that{" "}
+          <span className="relative inline-block">
+            <span className="bl-grad-text">grow your business</span>
+            <svg
+              aria-hidden="true"
+              className="bl-draw absolute -bottom-2.5 left-0 h-3 w-full text-violet-400"
+              fill="none"
+              preserveAspectRatio="none"
+              viewBox="0 0 300 12"
+            >
+              <path
+                d="M3 9C70 3 150 2 297 6"
+                pathLength={1}
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="4"
+              />
+            </svg>
+          </span>
         </h1>
-        <p className="text-body max-w-[480px] text-[17px] leading-[1.7]">
+        <p
+          className="bl-enter text-body max-w-[500px] text-lg leading-[1.7]"
+          style={{animationDelay: "160ms"}}
+        >
           We help small businesses look big, convert more, and automate the boring stuff, so you can
           focus on growth.
         </p>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <LinkButton
-            className="h-13 rounded-[14px] px-8 text-[15px]"
-            href="/free-audit/"
-            size="lg"
-          >
+        <div className="bl-enter flex flex-wrap gap-3" style={{animationDelay: "240ms"}}>
+          <LinkButton className="h-14 rounded-2xl px-8 text-[15px]" href="/free-audit/" size="lg">
             Get your free audit <ArrowRight height={16} width={16} />
           </LinkButton>
           <LinkButton
-            className="h-13 rounded-[14px] border-[1.5px] bg-white/60 px-8 text-[15px] hover:border-accent hover:text-accent"
+            className="h-14 rounded-2xl border-[1.5px] bg-white/70 px-7 text-[15px] backdrop-blur hover:border-accent hover:text-accent"
             href="/how-it-works/"
             size="lg"
             variant="outline"
           >
-            See how it works
+            <CirclePlay height={18} width={18} /> See how it works
           </LinkButton>
         </div>
-        <div className="flex items-center gap-3 pt-4">
-          <AvatarGroup size="sm">
-            {trustAvatars.map((id) => (
-              <Avatar key={id} className="ring-2 ring-white">
-                <Avatar.Image alt="" src={`https://i.pravatar.cc/72?img=${id}`} />
-                <Avatar.Fallback>BL</Avatar.Fallback>
-              </Avatar>
+        <div className="bl-enter flex items-center gap-4 pt-2" style={{animationDelay: "320ms"}}>
+          <div className="flex">
+            {avatars.map((slot, i) => (
+              <Photo
+                key={slot}
+                alt=""
+                className={cx(
+                  "size-11 rounded-full bg-white p-[2px] shadow-[0_4px_12px_rgb(15_23_42/0.14)]",
+                  i > 0 && "-ml-3",
+                )}
+                slot={slot}
+              />
             ))}
-            <AvatarGroup.Count className="bg-accent text-xs font-bold text-white ring-2 ring-white">
+            <span className="-ml-3 grid size-11 place-items-center rounded-full border-2 border-white bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-xs font-bold text-white">
               12+
-            </AvatarGroup.Count>
-          </AvatarGroup>
-          <p className="text-sm text-muted">
-            <strong className="text-ink font-bold">Businesses</strong> growing with us
-          </p>
+            </span>
+          </div>
+          <div className="flex flex-col gap-0.5">
+            <div className="flex items-center gap-1.5">
+              <Stars size={13} />
+              <span className="text-ink text-sm font-bold">4.9/5</span>
+            </div>
+            <p className="text-sm text-muted">
+              <strong className="text-ink font-bold">Businesses</strong> growing with us
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
-        <div className="absolute -inset-4 -z-10 rounded-[32px] bg-gradient-to-br from-violet-200/60 to-indigo-200/40 blur-2xl" />
-        <img
-          alt="BrandLift Global team collaborating"
-          className="aspect-[4/4.2] w-full rounded-3xl object-cover shadow-[0_30px_70px_rgb(83_49_201/0.18)]"
-          fetchPriority="high"
-          src={HERO_IMAGE_URL}
+      <div
+        className="bl-enter relative mx-auto w-full max-w-[520px] lg:mr-4"
+        style={{animationDelay: "180ms"}}
+      >
+        <div
+          aria-hidden="true"
+          className="bl-dots absolute -top-7 -right-7 hidden h-40 w-40 text-violet-300 sm:block"
         />
-        <div className="bl-glass absolute bottom-6 left-3 w-52 rounded-2xl p-4 sm:-left-8">
+        <div
+          aria-hidden="true"
+          className="absolute -inset-6 -z-10 rounded-[48px] bg-gradient-to-br from-violet-300/50 via-indigo-200/40 to-fuchsia-200/50 blur-3xl"
+        />
+        <Photo
+          priority
+          alt="BrandLift Global team collaborating on a client project"
+          className="relative w-full drop-shadow-[0_30px_45px_rgb(83_49_201/0.22)]"
+          slot="hero-main"
+        />
+
+        <div className="absolute -bottom-12 -left-3 sm:-left-12">
+          <div className="rounded-full bg-[conic-gradient(from_200deg,#6440E8,#A855F7,#EC4899,#6440E8)] p-[3px] shadow-[0_20px_40px_rgb(83_49_201/0.3)]">
+            <div className="rounded-full bg-white p-1.5">
+              <Photo
+                alt="Business owner reviewing results on a laptop"
+                className="size-28 sm:size-40"
+                slot="hero-inset"
+              />
+            </div>
+          </div>
+          <span className="absolute right-1 bottom-2 flex items-center gap-1.5 rounded-full border-2 border-white bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-md sm:right-3 sm:bottom-4">
+            <span className="size-1.5 animate-pulse rounded-full bg-white" />
+            Live
+          </span>
+        </div>
+
+        <div className="bl-glass bl-bob absolute top-8 -right-2 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-10">
+          <span className="grid size-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
+            <ArrowUp height={18} width={18} />
+          </span>
+          <div>
+            <p className="text-ink text-[15px] leading-tight font-extrabold">+32% growth</p>
+            <p className="text-xs text-muted">this month</p>
+          </div>
+        </div>
+
+        <div
+          className="bl-glass bl-bob absolute -right-2 bottom-10 w-48 rounded-2xl p-4 sm:-right-12 sm:w-52"
+          style={{animationDelay: "-3s"}}
+        >
           <div className="mb-3 flex items-center justify-between">
             <span className="text-ink text-sm font-bold">Activity</span>
             <Chip color="success" size="sm" variant="soft">
               +12%
             </Chip>
           </div>
-          <div className="flex h-16 items-end gap-1.5">
+          <div className="flex h-14 items-end gap-1.5">
             {activityBars.map((h, i) => (
               <div
                 key={i}
-                className={
-                  "bl-bar flex-1 rounded-md " +
-                  (i > 0 && i < 6 ? "from-brand bg-gradient-to-t to-violet-400" : "bg-slate-200")
-                }
-                style={{animationDelay: `${i * 80}ms`, height: `${h}%`}}
+                className={cx(
+                  "bl-bar flex-1 rounded-md",
+                  i > 0 && i < 6 ? "from-brand bg-gradient-to-t to-violet-400" : "bg-slate-200",
+                )}
+                style={{animationDelay: `${500 + i * 80}ms`, height: `${h}%`}}
               />
             ))}
           </div>
-        </div>
-        <div className="bl-glass text-ink absolute top-8 right-3 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold sm:-right-6">
-          <ArrowUp className="text-mint" height={14} width={14} />
-          32% growth this month
-        </div>
-        <div className="bl-glass absolute top-24 right-3 flex items-center gap-2 rounded-full px-4 py-2.5 sm:top-auto sm:-right-8 sm:bottom-20">
-          <span className="flex text-amber-400">
-            {Array.from({length: 5}, (_, i) => (
-              <StarFill key={i} height={13} width={13} />
-            ))}
-          </span>
-          <span className="text-ink text-sm font-semibold">4.9/5 rating</span>
         </div>
       </div>
     </Container>

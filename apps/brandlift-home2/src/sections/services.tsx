@@ -1,12 +1,13 @@
 import type {Service} from "../data";
+import type {Check} from "@gravity-ui/icons";
+import type {ReactNode} from "react";
 
 import {
   ArrowRight,
-  Check,
   Clock,
   Database,
   Envelope,
-  Lock,
+  Heart,
   Magnifier,
   Person,
   Smartphone,
@@ -16,210 +17,137 @@ import {
 import {Card, Chip, Link, ProgressBar} from "@heroui/react";
 
 import {services} from "../data";
-import {Container, Reveal, SectionHeading, SocialIcon, cx} from "../ui";
+import {Container, Photo, Reveal, SectionHeading, SocialIcon, cx} from "../ui";
 
-const VisualFrame = ({children, className}: {children: React.ReactNode; className?: string}) => (
-  <Card
-    className={cx(
-      "relative overflow-visible rounded-3xl border border-border bg-gradient-to-br from-white to-slate-50 p-6 shadow-[0_14px_36px_rgb(20_24_36/0.08)] sm:p-8",
-      className,
-    )}
-  >
-    {children}
-  </Card>
-);
+/* ---------- visuals ---------- */
 
-const Lines = ({widths}: {widths: string[]}) => (
-  <div className="flex flex-col gap-1.5">
-    {widths.map((w, i) => (
-      <span key={i} className="h-1.5 rounded-full bg-slate-200" style={{width: w}} />
-    ))}
+const BrandingVisual = () => (
+  <div className="relative">
+    <Photo
+      alt="Brand colour swatches fanned out on a lilac desk"
+      className="w-full"
+      slot="svc-branding"
+    />
+    <div className="bl-glass absolute bottom-4 left-4 flex gap-1.5 rounded-2xl p-2 sm:bottom-6 sm:left-6">
+      {["#6440E8", "#7C3AED", "#A855F7", "#0F172A", "#10B981"].map((hex) => (
+        <span
+          key={hex}
+          className="flex h-14 w-9 items-end justify-center rounded-lg pb-1 sm:h-16 sm:w-11"
+          style={{background: hex}}
+        >
+          <span className="hidden font-mono text-[8px] font-semibold text-white/85 sm:block">
+            {hex.slice(1)}
+          </span>
+        </span>
+      ))}
+    </div>
+    <div className="bl-glass absolute top-4 right-4 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:top-6 sm:right-6 sm:flex">
+      <span className="text-ink text-3xl leading-none font-extrabold">Aa</span>
+      <span className="flex flex-col">
+        <span className="text-ink text-sm font-bold">Plus Jakarta Sans</span>
+        <span className="text-[11px] text-muted">Medium · Bold · ExtraBold</span>
+      </span>
+    </div>
   </div>
 );
 
-const BrandingVisual = () => (
-  <VisualFrame>
-    <div className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-3">
-        <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-xl font-black text-white">
-          A
-        </span>
-        <div>
-          <p className="text-ink text-lg font-extrabold">Acme</p>
-          <p className="text-xs text-muted">Build better</p>
-        </div>
-      </div>
-      <div className="flex gap-2">
-        {[
-          "bg-ink text-white",
-          "bg-white text-brand border border-border",
-          "bg-slate-200 text-slate-500",
-        ].map((c) => (
-          <span
-            key={c}
-            className={cx("grid size-9 place-items-center rounded-xl text-sm font-black", c)}
-          >
-            A
-          </span>
-        ))}
-      </div>
-    </div>
-    <div className="mt-6 grid grid-cols-5 gap-2">
-      {["#6440E8", "#7C3AED", "#0F172A", "#F8FAFC", "#10B981"].map((hex) => (
-        <div
-          key={hex}
-          className="flex h-20 items-end rounded-xl border border-black/5 p-1.5"
-          style={{background: hex}}
-        >
-          <span
-            className={cx(
-              "font-mono text-[9px] font-semibold",
-              hex === "#F8FAFC" ? "text-slate-500" : "text-white/85",
-            )}
-          >
-            {hex}
-          </span>
-        </div>
-      ))}
-    </div>
-    <div className="mt-4 grid grid-cols-2 gap-3">
-      {[
-        {family: "Inter", serif: false, weights: "Regular · Medium · Bold"},
-        {family: "Georgia", serif: true, weights: "Regular · Bold"},
-      ].map((f) => (
-        <div key={f.family} className="rounded-xl border border-border bg-white p-3">
-          <p className={cx("text-ink text-3xl font-bold", f.serif && "font-serif")}>Aa</p>
-          <p className="text-ink text-sm font-semibold">{f.family}</p>
-          <p className="text-[11px] text-muted">{f.weights}</p>
-        </div>
-      ))}
-    </div>
-    <div className="mt-4 grid grid-cols-3 gap-3">
-      <div className="rounded-xl border border-border bg-white p-2.5">
-        <div className="from-brand to-brand-2 mb-2 h-3 rounded bg-gradient-to-r" />
-        <Lines widths={["100%", "80%", "60%"]} />
-      </div>
-      <div className="rounded-xl border border-border bg-white p-2.5">
-        <div className="mb-2 h-8 rounded bg-violet-100" />
-        <Lines widths={["90%", "60%"]} />
-      </div>
-      <div className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-2.5">
-        {["bg-violet-500", "bg-indigo-400", "bg-fuchsia-400"].map((c) => (
-          <span key={c} className={cx("size-5 rounded-full", c)} />
-        ))}
-      </div>
-    </div>
-  </VisualFrame>
-);
-
 const WebVisual = () => (
-  <VisualFrame className="pb-10">
-    <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
-      <div className="flex items-center gap-1.5 border-b border-border bg-slate-50 px-3 py-2.5">
-        {["bg-red-300", "bg-amber-300", "bg-emerald-300"].map((c) => (
-          <span key={c} className={cx("size-2.5 rounded-full", c)} />
-        ))}
-        <span className="ml-3 flex flex-1 items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] text-muted">
-          <Lock height={10} width={10} /> acme.com
-        </span>
-      </div>
-      <div className="p-4">
-        <div className="mb-4 flex items-center gap-3">
-          {[1, 2, 3, 4].map((i) => (
-            <span key={i} className="h-1.5 w-8 rounded-full bg-slate-200" />
-          ))}
-          <span className="from-brand to-brand-2 ml-auto h-5 w-14 rounded-md bg-gradient-to-r" />
-        </div>
-        <div className="from-brand-soft mb-4 rounded-xl bg-gradient-to-br to-violet-50 p-4">
-          <div className="mb-3 flex flex-col gap-2">
-            <span className="h-2.5 w-4/5 rounded-full bg-slate-300" />
-            <span className="h-2.5 w-3/5 rounded-full bg-slate-300" />
-            <span className="h-1.5 w-2/5 rounded-full bg-slate-200" />
-          </div>
-          <span className="from-brand to-brand-2 block h-6 w-24 rounded-lg bg-gradient-to-r" />
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-lg border border-border p-2">
-              <span className="mb-2 block h-8 rounded bg-slate-100" />
-              <Lines widths={["90%", "60%"]} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-    <div className="bl-glass absolute -top-5 -right-3 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-6">
-      <span className="border-mint text-mint grid size-11 place-items-center rounded-full border-[3px] text-base font-extrabold">
-        98
+  <div className="relative">
+    <Photo
+      alt="Designer working on a laptop at a bright white desk"
+      className="w-full"
+      slot="svc-web"
+    />
+    <div className="bl-glass absolute -top-4 right-4 flex items-center gap-3 rounded-2xl px-3.5 py-2.5">
+      <span className="relative grid size-11 place-items-center">
+        <svg aria-hidden="true" className="absolute inset-0 -rotate-90" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" fill="none" r="19" stroke="#D1FAE5" strokeWidth="4" />
+          <circle
+            cx="22"
+            cy="22"
+            fill="none"
+            pathLength={100}
+            r="19"
+            stroke="#10B981"
+            strokeDasharray="98 100"
+            strokeLinecap="round"
+            strokeWidth="4"
+          />
+        </svg>
+        <span className="text-mint text-sm font-extrabold">98</span>
       </span>
       <span className="text-ink text-sm font-semibold">Performance</span>
     </div>
-    <div className="bl-glass text-ink absolute -bottom-4 left-6 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
+    <div className="bl-glass text-ink absolute bottom-4 left-4 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
       <Smartphone className="text-accent" height={14} width={14} /> Mobile-first
     </div>
-  </VisualFrame>
+  </div>
+);
+
+const MiniFrame = ({children, className}: {children: ReactNode; className?: string}) => (
+  <div
+    className={cx(
+      "relative flex h-[300px] flex-col justify-center overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-slate-50 via-white to-violet-50/70 p-5",
+      className,
+    )}
+  >
+    <div aria-hidden="true" className="bl-dots absolute inset-0 text-slate-200" />
+    <div className="relative">{children}</div>
+  </div>
 );
 
 const FlowNode = ({icon: Icon, label, tone}: {icon: typeof Check; label: string; tone: string}) => (
-  <div className="text-ink flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5 text-sm font-semibold shadow-sm">
-    <span className={cx("grid size-7 place-items-center rounded-lg", tone)}>
-      <Icon height={14} width={14} />
+  <div className="text-ink flex items-center gap-2 rounded-xl border border-border bg-white px-2.5 py-2 text-xs font-semibold whitespace-nowrap shadow-sm">
+    <span className={cx("grid size-6 place-items-center rounded-md", tone)}>
+      <Icon height={12} width={12} />
     </span>
     {label}
   </div>
 );
 
-const Connector = ({short}: {short?: boolean}) => (
-  <span
-    className={cx(
-      "from-brand/50 to-brand/10 mx-auto block w-0.5 bg-gradient-to-b",
-      short ? "h-4" : "h-6",
-    )}
-  />
+const Wire = ({short}: {short?: boolean}) => (
+  <span aria-hidden="true" className={cx("bl-wire mx-auto block w-0.5", short ? "h-3" : "h-5")} />
 );
 
 const AutomationVisual = () => (
-  <VisualFrame className="items-center">
-    <div className="flex w-full max-w-sm flex-col items-center">
-      <FlowNode icon={Person} label="New Lead" tone="bg-violet-100 text-violet-700" />
-      <Connector />
+  <MiniFrame>
+    <div className="flex flex-col items-center">
+      <FlowNode icon={Person} label="New lead" tone="bg-violet-100 text-violet-700" />
+      <Wire />
       <FlowNode icon={Thunderbolt} label="Score > 80?" tone="bg-amber-100 text-amber-600" />
-      <div className="grid w-full grid-cols-2 gap-4">
+      <div className="grid w-full grid-cols-2 gap-3">
         <div className="flex flex-col items-center">
-          <Connector short />
+          <Wire short />
           <Chip className="mb-1" color="success" size="sm" variant="soft">
             Yes
           </Chip>
           <FlowNode icon={Envelope} label="Send email" tone="bg-blue-100 text-blue-600" />
-          <Connector short />
-          <FlowNode icon={Database} label="Add to CRM" tone="bg-indigo-100 text-indigo-600" />
         </div>
         <div className="flex flex-col items-center">
-          <Connector short />
+          <Wire short />
           <Chip className="mb-1" color="default" size="sm" variant="soft">
             No
           </Chip>
           <FlowNode icon={Clock} label="Wait 3 days" tone="bg-slate-100 text-slate-600" />
         </div>
       </div>
-      <Connector />
-      <FlowNode icon={Check} label="Done" tone="bg-emerald-100 text-emerald-600" />
+      <Wire />
+      <FlowNode icon={Database} label="Synced to CRM" tone="bg-emerald-100 text-emerald-600" />
     </div>
-  </VisualFrame>
+  </MiniFrame>
 );
 
 const GeoVisual = () => (
-  <VisualFrame>
-    <div className="text-body flex items-center gap-2 rounded-full border border-border bg-white px-4 py-3 text-sm shadow-sm">
-      <Magnifier className="text-muted" height={16} width={16} />
+  <MiniFrame>
+    <div className="text-body flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2.5 text-xs shadow-sm">
+      <Magnifier className="text-muted" height={14} width={14} />
       best digital growth agency
     </div>
-    <div className="mt-4 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-4">
-      <Chip className="mb-3 gap-1" color="accent" size="sm" variant="soft">
-        <Sparkles height={12} width={12} /> AI Overview
+    <div className="mt-3 rounded-xl border border-violet-200 bg-white/90 p-3 shadow-sm">
+      <Chip className="mb-2 gap-1" color="accent" size="sm" variant="soft">
+        <Sparkles height={11} width={11} /> AI Overview
       </Chip>
-      <Lines widths={["100%", "92%", "70%"]} />
-      <ul className="mt-4 flex flex-col gap-2">
+      <ul className="flex flex-col gap-1">
         {[
           {site: "brandliftglobal.com", top: true},
           {site: "industry-review.com"},
@@ -228,11 +156,11 @@ const GeoVisual = () => (
           <li
             key={c.site}
             className={cx(
-              "flex items-center gap-2 rounded-lg px-3 py-2 text-sm",
-              c.top ? "text-ink bg-white font-semibold shadow-sm" : "text-muted",
+              "flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs",
+              c.top ? "text-ink bg-violet-50 font-bold" : "text-muted",
             )}
           >
-            <span className={cx("size-2 rounded-full", c.top ? "bg-accent" : "bg-slate-400")} />
+            <span className={cx("size-1.5 rounded-full", c.top ? "bg-accent" : "bg-slate-300")} />
             {c.site}
             {c.top ? (
               <Chip className="ml-auto" color="accent" size="sm" variant="primary">
@@ -243,67 +171,70 @@ const GeoVisual = () => (
         ))}
       </ul>
     </div>
-    <div className="mt-4 grid grid-cols-2 gap-3">
-      <div className="rounded-xl border border-border bg-white p-4">
-        <ProgressBar aria-label="AI Visibility" color="accent" size="sm" value={94}>
-          <div className="mb-2 flex w-full flex-col">
-            <span className="text-ink text-2xl font-extrabold">94%</span>
-            <span className="text-xs text-muted">AI Visibility</span>
-          </div>
-          <ProgressBar.Track>
-            <ProgressBar.Fill />
-          </ProgressBar.Track>
-        </ProgressBar>
+    <ProgressBar
+      aria-label="AI visibility"
+      className="mt-3 rounded-xl border border-border bg-white p-3"
+      color="accent"
+      size="sm"
+      value={94}
+    >
+      <div className="mb-1.5 flex w-full items-baseline justify-between">
+        <span className="text-xs text-muted">AI visibility</span>
+        <span className="text-ink text-sm font-extrabold">94%</span>
       </div>
-      <div className="rounded-xl border border-border bg-white p-4">
-        <p className="text-ink text-2xl font-extrabold">3x</p>
-        <p className="text-xs text-muted">Citation Rate</p>
-      </div>
-    </div>
-  </VisualFrame>
+      <ProgressBar.Track>
+        <ProgressBar.Fill />
+      </ProgressBar.Track>
+    </ProgressBar>
+  </MiniFrame>
 );
 
 const socialBars = [35, 50, 42, 65, 58, 85, 92];
 
 const SocialVisual = () => (
-  <VisualFrame>
-    <div className="flex items-center justify-between">
-      <span className="text-ink text-base font-bold">Social Performance</span>
-      <Chip color="success" size="sm" variant="soft">
-        +47%
-      </Chip>
+  <MiniFrame className="justify-end p-0">
+    <div className="flex h-[300px] items-end">
+      <Photo
+        alt="Phone on a tripod filming content for social media"
+        className="h-[280px] w-auto self-end"
+        slot="svc-social"
+      />
     </div>
-    <div className="mt-5 flex h-36 items-end gap-2.5 rounded-xl bg-slate-50 p-3">
-      {socialBars.map((h, i) => (
-        <span
-          key={i}
-          className={cx(
-            "bl-bar flex-1 rounded-md",
-            i >= 5 ? "from-brand bg-gradient-to-t to-violet-400" : "bg-violet-200",
-          )}
-          style={{animationDelay: `${i * 70}ms`, height: `${h}%`}}
-        />
-      ))}
+    <div className="bl-glass absolute top-5 right-4 w-[150px] rounded-2xl p-3">
+      <div className="flex items-center justify-between">
+        <span className="text-ink text-xs font-bold">Reach</span>
+        <span className="text-mint text-xs font-extrabold">+47%</span>
+      </div>
+      <div className="mt-2 flex h-12 items-end gap-1">
+        {socialBars.map((h, i) => (
+          <span
+            key={i}
+            className={cx(
+              "bl-bar flex-1 rounded-sm",
+              i >= 5 ? "from-brand bg-gradient-to-t to-violet-400" : "bg-violet-200",
+            )}
+            style={{animationDelay: `${i * 70}ms`, height: `${h}%`}}
+          />
+        ))}
+      </div>
     </div>
-    <ul className="mt-4 flex flex-col gap-2">
+    <ul className="absolute right-4 bottom-4 flex flex-col gap-1.5">
       {[
         {name: "Instagram", tone: "bg-gradient-to-br from-fuchsia-500 to-amber-400", value: "+62%"},
         {name: "LinkedIn", tone: "bg-[#0A66C2]", value: "+38%"},
-        {name: "Facebook", tone: "bg-[#1877F2]", value: "+41%"},
       ].map((p) => (
-        <li
-          key={p.name}
-          className="flex items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5"
-        >
-          <span className={cx("grid size-8 place-items-center rounded-lg text-white", p.tone)}>
-            <SocialIcon name={p.name === "LinkedIn" ? "LinkedIn" : p.name} />
+        <li key={p.name} className="bl-glass flex items-center gap-2 rounded-xl py-1.5 pr-3 pl-1.5">
+          <span className={cx("grid size-6 place-items-center rounded-md text-white", p.tone)}>
+            <SocialIcon name={p.name} />
           </span>
-          <span className="text-ink text-sm font-semibold">{p.name}</span>
-          <span className="text-mint ml-auto text-sm font-bold">{p.value}</span>
+          <span className="text-mint text-xs font-bold">{p.value}</span>
         </li>
       ))}
     </ul>
-  </VisualFrame>
+    <span className="bl-glass absolute top-1/2 left-4 hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold text-rose-500 sm:flex">
+      <Heart height={12} width={12} /> 2.4k
+    </span>
+  </MiniFrame>
 );
 
 const visuals: Record<Service["visual"], () => React.JSX.Element> = {
@@ -314,55 +245,104 @@ const visuals: Record<Service["visual"], () => React.JSX.Element> = {
   web: WebVisual,
 };
 
-const ServiceRow = ({reverse, service}: {service: Service; reverse: boolean}) => {
+/* ---------- bento ---------- */
+
+const layout: Record<Service["visual"], {span: string; visualFirst: boolean; big?: boolean}> = {
+  automation: {span: "lg:col-span-4", visualFirst: true},
+  branding: {big: true, span: "lg:col-span-7", visualFirst: true},
+  geo: {span: "lg:col-span-4", visualFirst: true},
+  social: {span: "lg:col-span-4 md:col-span-2", visualFirst: true},
+  web: {big: true, span: "lg:col-span-5", visualFirst: false},
+};
+
+const BentoCard = ({index, service}: {service: Service; index: number}) => {
   const Visual = visuals[service.visual];
+  const {big, span, visualFirst} = layout[service.visual];
+
+  const copy = (
+    <div className="flex flex-col items-start gap-3.5">
+      <div className="flex items-center gap-3">
+        <span className="bl-accent-text text-sm font-black tracking-widest">{service.num}</span>
+        <Chip color="accent" size="sm" variant="soft">
+          {service.tag}
+        </Chip>
+      </div>
+      <h3
+        className={cx(
+          "text-ink leading-[1.15] font-extrabold",
+          big ? "text-[1.75rem] sm:text-[2rem]" : "text-[1.4rem] sm:text-2xl",
+        )}
+      >
+        {service.title} <span className="bl-accent-text">{service.highlight}</span>
+      </h3>
+      <p
+        className={cx(
+          "text-body leading-relaxed",
+          big ? "text-base sm:text-[17px]" : "text-[15px]",
+        )}
+      >
+        {service.description}
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {service.tags.slice(0, big ? 4 : 3).map((t) => (
+          <span
+            key={t}
+            className="rounded-full border border-border bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <Link
+        className="mt-1 gap-1.5 text-[15px] font-bold text-accent no-underline transition-[gap] hover:gap-2.5"
+        href={service.href}
+      >
+        {service.linkLabel}
+        <ArrowRight height={16} width={16} />
+      </Link>
+    </div>
+  );
 
   return (
-    <Reveal as="article" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-      <div className={cx("flex flex-col items-start gap-4", reverse && "lg:order-2")}>
-        <div className="flex items-center gap-3">
-          <span className="bl-accent-text text-5xl font-black opacity-90">{service.num}</span>
-          <Chip color="accent" variant="soft">
-            {service.tag}
-          </Chip>
-        </div>
-        <h3 className="text-ink text-3xl leading-tight font-extrabold sm:text-[2.25rem]">
-          {service.title} <span className="bl-accent-text">{service.highlight}</span>
-        </h3>
-        <p className="text-body max-w-md text-[17px] leading-relaxed">{service.description}</p>
-        <div className="flex flex-wrap gap-2">
-          {service.tags.map((t) => (
-            <Chip key={t} className="border border-border bg-white" size="md" variant="tertiary">
-              {t}
-            </Chip>
-          ))}
-        </div>
-        <Link
-          className="mt-2 gap-1.5 font-bold text-accent no-underline hover:gap-2.5"
-          href={service.href}
-        >
-          {service.linkLabel}
-          <ArrowRight height={16} width={16} />
-        </Link>
-      </div>
-      <div className={cx(reverse && "lg:order-1")}>
-        <Visual />
-      </div>
+    <Reveal as="article" className={cx("flex", span)} delay={(index % 3) * 90}>
+      <Card className="group flex w-full gap-7 overflow-visible rounded-[28px] border border-border bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_12px_32px_rgb(15_23_42/0.05)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(83_49_201/0.12)] sm:p-7">
+        {visualFirst ? (
+          <>
+            <Visual />
+            <div className="mt-auto">{copy}</div>
+          </>
+        ) : (
+          <>
+            {copy}
+            <div className="mt-auto pt-4">
+              <Visual />
+            </div>
+          </>
+        )}
+      </Card>
     </Reveal>
   );
 };
 
 export const Services = () => (
-  <section className="bg-white py-24 sm:py-28" id="services">
-    <Container>
+  <section className="relative overflow-hidden bg-white py-24 sm:py-32" id="services">
+    <div
+      aria-hidden="true"
+      className="bl-orb top-40 -left-60 size-[520px] bg-violet-100 opacity-70"
+    />
+    <Container className="relative">
       <SectionHeading
         eyebrow="What we do"
         lead="Everything your business needs to stand out, convert visitors, rank in AI search, and grow on autopilot."
-        title="Five services. One team. Zero hassle."
+        title={
+          <>
+            Five services. One team. <span className="bl-accent-text">Zero hassle.</span>
+          </>
+        }
       />
-      <div className="flex flex-col gap-24 sm:gap-32">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-12">
         {services.map((s, i) => (
-          <ServiceRow key={s.num} reverse={i % 2 === 1} service={s} />
+          <BentoCard key={s.num} index={i} service={s} />
         ))}
       </div>
     </Container>

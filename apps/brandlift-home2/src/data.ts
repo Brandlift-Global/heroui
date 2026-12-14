@@ -1,4 +1,6 @@
-export const LOGO_URL = "https://brandliftglobal.com/wp-content/uploads/2026/09/Group-2-scaled.png";
+export const CONTACT_EMAIL = "hello@brandliftglobal.com";
+
+export const LOGO_URL = `${import.meta.env.BASE_URL}img/logo.webp`;
 export const HERO_IMAGE_URL =
   "https://brandliftglobal.com/wp-content/uploads/bl-clone/hero-team.jpg";
 
@@ -226,6 +228,7 @@ export const footerColumns = [
       {href: "/automations/", label: "Automations"},
       {href: "/generative-engine-optimization/", label: "GEO"},
       {href: "/social-media-marketing/", label: "Social Media"},
+      {href: "/services/", label: "All services"},
     ],
     title: "Services",
   },
@@ -254,3 +257,97 @@ export const socials = [
   {href: "https://www.facebook.com/brandliftglobal", label: "Facebook"},
   {href: "https://www.instagram.com/brandliftglobal", label: "Instagram"},
 ] as const;
+
+/** Edited Unsplash photos in public/img: display size in CSS px (files are 2x). */
+export const photos = {
+  "about-story": [560, 420],
+  "avatar-1": [60, 60],
+  "avatar-2": [60, 60],
+  "avatar-3": [60, 60],
+  "avatar-4": [60, 60],
+  "case-coaching": [400, 250],
+  "case-consulting": [400, 250],
+  "case-ecommerce": [560, 380],
+  "case-restaurant": [400, 250],
+  "case-saas": [400, 250],
+  "cta-bg": [800, 500],
+  difference: [380, 475],
+  "hero-inset": [180, 180],
+  "hero-main": [520, 572],
+  "ind-ecommerce": [300, 400],
+  "ind-fitness": [300, 400],
+  "ind-food": [300, 400],
+  "ind-healthcare": [300, 400],
+  "ind-hospitality": [300, 400],
+  "ind-real-estate": [300, 400],
+  "ind-saas": [300, 400],
+  "ind-startups": [300, 400],
+  "pg-about": [520, 600],
+  "pg-audit": [520, 600],
+  "pg-automations": [520, 600],
+  "pg-branding": [520, 600],
+  "pg-contact": [520, 600],
+  "pg-geo": [520, 600],
+  "pg-process": [520, 600],
+  "pg-services": [600, 400],
+  "pg-social": [520, 600],
+  "pg-web": [520, 600],
+  "step-build": [120, 120],
+  "step-discovery": [120, 120],
+  "step-launch": [120, 120],
+  "step-strategy": [120, 120],
+  "svc-branding": [600, 337],
+  "svc-social": [400, 500],
+  "svc-web": [500, 312],
+} as const;
+
+export type PhotoSlot = keyof typeof photos;
+
+export const featuredIndustries: {label: string; blurb: string; photo: PhotoSlot}[] = [
+  {blurb: "Stores that sell while you sleep", label: "E-commerce", photo: "ind-ecommerce"},
+  {blurb: "Trials that turn into revenue", label: "SaaS", photo: "ind-saas"},
+  {blurb: "More booked appointments", label: "Healthcare", photo: "ind-healthcare"},
+  {blurb: "Listings that get the call", label: "Real Estate", photo: "ind-real-estate"},
+  {blurb: "Direct bookings, fewer fees", label: "Hospitality", photo: "ind-hospitality"},
+  {blurb: "Full tables, loyal regulars", label: "Food & Beverage", photo: "ind-food"},
+  {blurb: "Members who stay", label: "Fitness & Wellness", photo: "ind-fitness"},
+  {blurb: "Launch-ready from day one", label: "Startups", photo: "ind-startups"},
+];
+
+export const allIndustries = [
+  "E-commerce",
+  "SaaS",
+  "Healthcare",
+  "Real Estate",
+  "Startups",
+  "Fintech",
+  "Education",
+  "Hospitality",
+  "Retail",
+  "Legal",
+  "Logistics",
+  "Automotive",
+  "Construction",
+  "Energy",
+  "Agencies",
+  "Food & Beverage",
+  "Manufacturing",
+  "Fitness & Wellness",
+  "Travel",
+  "Media",
+];
+
+export const differenceRows = [
+  {feature: "One connected funnel", them: "Fragmented", us: "Unified"},
+  {feature: "Marketing and sales in sync", them: "Silos", us: "In lockstep"},
+  {feature: "A single monthly report", them: "Five decks", us: "One source"},
+  {feature: "One point of contact", them: "Endless CCs", us: "Dedicated lead"},
+  {feature: "24/7 sales and support", them: "Business hours", us: "Always on"},
+];
+
+export const stepPhotos: PhotoSlot[] = [
+  "step-discovery",
+  "step-strategy",
+  "step-build",
+  "step-launch",
+];

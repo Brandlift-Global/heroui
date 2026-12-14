@@ -20,7 +20,7 @@ import {
   Xmark,
 } from "@gravity-ui/icons";
 import {Accordion, Avatar, Button, Drawer, Popover} from "@heroui/react";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 
 import {
   LOGO_URL,
@@ -100,22 +100,34 @@ const MenuColumn = ({
   </div>
 );
 
-const MegaTrigger = ({label}: {label: string}) => (
-  <Button className="text-body gap-1 font-semibold" size="sm" variant="ghost">
+const MegaTrigger = ({active, label}: {label: string; active?: boolean}) => (
+  <Button
+    className={cx("gap-1 font-semibold", active ? "text-accent" : "text-body")}
+    size="sm"
+    variant="ghost"
+  >
     {label}
     <ChevronDown className="opacity-60" height={14} width={14} />
   </Button>
 );
 
-const ServicesMenu = () => (
+const ServicesMenu = ({active}: {active: boolean}) => (
   <Popover>
-    <MegaTrigger label="Services" />
+    <MegaTrigger active={active} label="Services" />
     <Popover.Content className="w-[min(880px,calc(100vw-2rem))] p-0" offset={14} placement="bottom">
       <Popover.Dialog
         aria-label="Services"
         className="grid gap-6 p-5 md:grid-cols-[1.3fr_1fr_1.1fr]"
       >
-        <MenuColumn items={servicesMenu} title="Our Services" />
+        <div className="flex flex-col gap-1">
+          <MenuColumn items={servicesMenu} title="Our Services" />
+          <a
+            className="mt-1 flex items-center gap-1.5 px-2.5 text-sm font-bold text-accent no-underline hover:gap-2.5"
+            href="/services/"
+          >
+            View all services <ArrowRight height={14} width={14} />
+          </a>
+        </div>
         <MenuColumn items={exploreMenu} offset={3} title="Explore" />
         <div className="from-brand-soft flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-br to-violet-50 p-5">
           <div className="bl-glass rounded-xl p-4">
@@ -152,9 +164,9 @@ const ServicesMenu = () => (
   </Popover>
 );
 
-const CompanyMenu = () => (
+const CompanyMenu = ({active}: {active: boolean}) => (
   <Popover>
-    <MegaTrigger label="Company" />
+    <MegaTrigger active={active} label="Company" />
     <Popover.Content className="w-[min(600px,calc(100vw-2rem))] p-0" offset={14} placement="bottom">
       <Popover.Dialog aria-label="Company" className="grid gap-6 p-5 sm:grid-cols-2">
         <MenuColumn items={aboutMenu} offset={1} title="About BrandLift" />
@@ -193,7 +205,13 @@ const MobileMenu = () => (
       <Drawer.Content className="w-[min(380px,100vw)]" placement="right">
         <Drawer.Dialog aria-label="Site menu">
           <Drawer.Header className="flex flex-row items-center justify-between">
-            <img alt="BrandLift Global" className="h-8 w-auto" src={LOGO_URL} />
+            <img
+              alt="BrandLift Global"
+              className="h-7 w-auto"
+              height={28}
+              src={LOGO_URL}
+              width={202}
+            />
             <Button isIconOnly aria-label="Close menu" slot="close" size="sm" variant="ghost">
               <Xmark height={18} width={18} />
             </Button>
@@ -242,16 +260,37 @@ const MobileMenu = () => (
   </Drawer>
 );
 
-export const Navbar = () => {
+const serviceHrefs = new Set(servicesMenu.map((s) => s.href).concat("/services/"));
+const companyHrefs = new Set([...aboutMenu, ...resourcesMenu].map((s) => s.href));
+
+export const Navbar = ({path = "/"}: {path?: string}) => {
   const [scrolled, setScrolled] = useState(false);
+  const barRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+
+        setScrolled(window.scrollY > 8);
+        barRef.current?.style.setProperty(
+          "--bl-progress",
+          String(max > 0 ? Math.min(1, window.scrollY / max) : 0),
+        );
+      });
+    };
 
     onScroll();
     window.addEventListener("scroll", onScroll, {passive: true});
+    window.addEventListener("resize", onScroll, {passive: true});
 
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -263,15 +302,25 @@ export const Navbar = () => {
     >
       <Container className="flex h-[72px] items-center gap-6">
         <a aria-label="BrandLift Global home" className="shrink-0" href="/">
-          <img alt="BrandLift Global" className="h-[38px] w-auto" src={LOGO_URL} />
+          <img
+            alt="BrandLift Global"
+            className="h-8 w-auto sm:h-9"
+            height={36}
+            src={LOGO_URL}
+            width={260}
+          />
         </a>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-          <ServicesMenu />
-          <CompanyMenu />
+          <ServicesMenu active={serviceHrefs.has(path)} />
+          <CompanyMenu active={companyHrefs.has(path) && !topLinks.some((l) => l.href === path)} />
           {topLinks.map((link) => (
             <a
               key={link.href}
-              className="text-body rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors hover:text-accent"
+              aria-current={link.href === path ? "page" : undefined}
+              className={cx(
+                "rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors hover:text-accent",
+                link.href === path ? "text-accent" : "text-body",
+              )}
               href={link.href}
             >
               {link.label}
@@ -279,12 +328,23 @@ export const Navbar = () => {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <LinkButton className="hidden sm:inline-flex" href="/contact/" size="sm">
-            Get started
+          <a
+            className="text-body hidden rounded-lg px-3 py-2 text-sm font-semibold no-underline hover:text-accent xl:inline-flex"
+            href="/free-audit/"
+          >
+            Free audit
+          </a>
+          <LinkButton className="hidden rounded-xl sm:inline-flex" href="/contact/" size="sm">
+            Get started <ArrowRight height={14} width={14} />
           </LinkButton>
           <MobileMenu />
         </div>
       </Container>
+      <span
+        ref={barRef}
+        aria-hidden="true"
+        className="bl-progress absolute inset-x-0 bottom-[-1px] h-[2px] bg-[linear-gradient(90deg,#6440E8,#A855F7,#EC4899)]"
+      />
     </header>
   );
 };

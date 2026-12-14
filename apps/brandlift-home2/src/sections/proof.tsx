@@ -1,66 +1,97 @@
 import {ArrowRight, CircleCheck, Clock, StarFill} from "@gravity-ui/icons";
 import {Avatar, Card, Chip, Link} from "@heroui/react";
 
-import {stats, steps} from "../data";
-import {Container, Reveal, SectionHeading, cx} from "../ui";
+import {stats, stepPhotos, steps} from "../data";
+import {Container, CountUp, LinkButton, Photo, Reveal, SectionHeading, cx} from "../ui";
 
 export const Process = () => (
-  <section className="bg-[#F8FAFC] py-24 sm:py-28" id="process">
+  <section className="relative overflow-hidden bg-white py-24 sm:py-32" id="process">
     <Container>
       <SectionHeading
         eyebrow="How it works"
         lead="A simple, transparent process designed for busy business owners."
-        title="From idea to impact in four steps"
+        title={
+          <>
+            From idea to impact in <span className="bl-accent-text">four steps</span>
+          </>
+        }
       />
-      <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="relative grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         <span
           aria-hidden="true"
-          className="from-brand/10 via-brand/40 to-brand/10 absolute top-12 right-[12%] left-[12%] hidden h-0.5 bg-gradient-to-r lg:block"
+          className="bl-dashed-x absolute top-[76px] right-[12%] left-[12%] hidden h-[2px] lg:block"
         />
         {steps.map((step, i) => (
-          <Reveal key={step.num} as="li" delay={i * 90}>
-            <Card className="relative h-full gap-4 rounded-3xl border border-border p-6 shadow-[0_1px_2px_rgb(20_24_36/0.05),0_2px_8px_rgb(20_24_36/0.04)] transition-transform hover:-translate-y-1">
-              <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-base font-extrabold text-white shadow-[0_8px_20px_rgb(100_64_232/0.3)]">
+          <Reveal
+            key={step.num}
+            as="li"
+            className="flex flex-col items-center text-center"
+            delay={i * 110}
+          >
+            <div className="relative">
+              <div className="rounded-full bg-[conic-gradient(from_180deg,#6440E8,#A855F7,#EC4899,#6440E8)] p-[3px] shadow-[0_18px_40px_rgb(83_49_201/0.22)]">
+                <div className="rounded-full bg-white p-1.5">
+                  <Photo alt="" className="size-[136px]" slot={stepPhotos[i]!} />
+                </div>
+              </div>
+              <span className="font-display absolute -top-1 -right-1 grid size-11 place-items-center rounded-full border-4 border-white bg-[linear-gradient(135deg,#6440E8,#7C3AED)] text-sm font-extrabold text-white shadow-lg">
                 {step.num}
               </span>
-              <Card.Header className="gap-2 p-0">
-                <Card.Title className="text-ink text-xl font-bold">{step.title}</Card.Title>
-                <Card.Description className="text-[15px] leading-relaxed text-muted">
-                  {step.description}
-                </Card.Description>
-              </Card.Header>
-              <Card.Footer className="mt-auto p-0">
-                <Chip className="gap-1" color="accent" size="sm" variant="soft">
-                  <Clock height={12} width={12} />
-                  {step.when}
-                </Chip>
-              </Card.Footer>
-            </Card>
+            </div>
+            <Chip className="mt-6 gap-1" color="accent" size="sm" variant="soft">
+              <Clock height={12} width={12} />
+              {step.when}
+            </Chip>
+            <h3 className="text-ink mt-3 text-xl font-bold">{step.title}</h3>
+            <p className="mt-2 max-w-[250px] text-[15px] leading-relaxed text-muted">
+              {step.description}
+            </p>
           </Reveal>
         ))}
       </ol>
+      <div className="mt-14 flex justify-center">
+        <LinkButton className="rounded-xl" href="/how-it-works/" variant="outline">
+          See the full process <ArrowRight height={16} width={16} />
+        </LinkButton>
+      </div>
     </Container>
   </section>
 );
 
 export const Stats = () => (
-  <section className="bg-white py-24 sm:py-28" id="results">
+  <section
+    className="bl-noise-dark relative isolate overflow-hidden py-24 text-white sm:py-32"
+    id="results"
+  >
+    <div aria-hidden="true" className="bl-grid-dark absolute inset-0 -z-10" />
     <Container>
-      <SectionHeading eyebrow="Results that matter" title="Numbers that speak for themselves" />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto mb-14 flex max-w-2xl flex-col items-center gap-4 text-center">
+        <Chip className="gap-2 bg-white/10 px-3 py-1 font-semibold text-violet-200" size="md">
+          <span className="size-1.5 rounded-full bg-violet-300" />
+          Results that matter
+        </Chip>
+        <h2 className="text-3xl leading-tight font-extrabold sm:text-[2.75rem]">
+          Numbers that{" "}
+          <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+            speak for themselves
+          </span>
+        </h2>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 90}>
-            <Card className="group h-full gap-3 rounded-3xl border border-border p-7 transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_30px_70px_rgb(83_49_201/0.12)]">
-              <p className="bl-accent-text text-5xl font-black">{s.value}</p>
-              <p className="text-ink text-base font-bold">{s.label}</p>
-              <p className="text-sm leading-relaxed text-muted">{s.description}</p>
-              <Card.Footer className="mt-auto border-t border-border p-0 pt-4">
-                <span className="text-mint flex items-center gap-1.5 text-xs font-semibold">
-                  <CircleCheck height={14} width={14} />
-                  {s.footnote}
-                </span>
-              </Card.Footer>
-            </Card>
+          <Reveal key={s.label} className="flex" delay={i * 90}>
+            <div className="group flex w-full flex-col gap-3 rounded-[24px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition-colors hover:border-violet-400/40 hover:bg-white/[0.07]">
+              <CountUp
+                className="font-display bg-gradient-to-br from-white to-violet-300 bg-clip-text text-[3.25rem] leading-none font-extrabold tracking-tight text-transparent"
+                value={s.value}
+              />
+              <p className="text-base font-bold">{s.label}</p>
+              <p className="text-sm leading-relaxed text-white/60">{s.description}</p>
+              <p className="mt-auto flex items-center gap-1.5 border-t border-white/10 pt-4 text-xs font-semibold text-emerald-300">
+                <CircleCheck height={14} width={14} />
+                {s.footnote}
+              </p>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -118,9 +149,16 @@ const leadBars = [
 ];
 
 export const Testimonials = () => (
-  <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-24 sm:py-28" id="testimonials">
+  <section className="bg-[#F8FAFC] py-24 sm:py-32" id="testimonials">
     <Container>
-      <SectionHeading eyebrow="What clients say" title="Trusted by businesses that move fast" />
+      <SectionHeading
+        eyebrow="What clients say"
+        title={
+          <>
+            Trusted by businesses that <span className="bl-accent-text">move fast</span>
+          </>
+        }
+      />
       <div className="grid gap-6 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
           <Card className="grid h-full gap-8 rounded-3xl border border-border p-6 sm:p-8 md:grid-cols-2">
