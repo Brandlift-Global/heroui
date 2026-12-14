@@ -1,8 +1,8 @@
 import {Envelope, FileText} from "@gravity-ui/icons";
 import {Card} from "@heroui/react";
 
-import {CONTACT_EMAIL} from "./data";
 import {PageHero} from "./kit";
+import {MAIL_FALLBACK} from "./mail";
 import {Container} from "./ui";
 
 type Doc = {updated: string; toc: readonly {id: string; label: string}[]; html: string};
@@ -38,9 +38,10 @@ export const LegalPage = ({doc, lead, title}: {doc: Doc; title: string; lead: st
           </Card>
           <a
             className="text-body mt-4 flex items-center gap-2 px-2 text-sm hover:text-accent"
-            href={`mailto:${CONTACT_EMAIL}`}
+            data-bl-mail="Legal question"
+            href={MAIL_FALLBACK}
           >
-            <Envelope height={14} width={14} /> {CONTACT_EMAIL}
+            <Envelope height={14} width={14} /> Email us a question
           </a>
         </aside>
         {/* Static copy bundled at build time, not user input. */}

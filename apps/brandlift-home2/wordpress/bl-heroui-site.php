@@ -12,6 +12,10 @@
  *
  * Rollback: set the option bl_site_enabled to '0' (or delete this file). Admins can preview the
  * previous Elementor design on any URL with ?bl_classic=1.
+ *
+ * Maintenance mode: option bl_site_maintenance = '1'. Logged-out visitors get the maintenance page
+ * (WP page /maintenance/) at the home URL with a 503 + Retry-After, and every other front-end URL
+ * redirects there. Logged-in editors and admins keep seeing the full site.
  */
 if (!defined('ABSPATH')) exit;
 
@@ -260,23 +264,32 @@ function bl_site_drop_script($tag, $handle) {
 
 /* ------------------------------------------------------------------ render */
 
-add_action('template_redirect', function () {
-    if (is_admin() || wp_doing_ajax() || is_feed() || is_embed() || is_preview()) return;
+/* ------------------------------------------------------------------ maintenance */
 
-    $slug = bl_site_request_slug();
-    $redirects = bl_site_redirects();
-    if (isset($redirects[$slug]) && get_option('bl_site_enabled', '1') === '1') {
-        wp_safe_redirect(home_url($redirects[$slug]), 301, 'BrandLift');
-        exit;
-    }
+function bl_site_maintenance_on() {
+    return get_option('bl_site_maintenance', '0') === '1' && !current_user_can('edit_pages');
+}
 
-    if (!bl_site_enabled()) return;
-    $key = bl_site_resolve_key();
-    if ($key === null) return;
+/**
+ * Runs on `wp` (before Rank Math redirections and template_redirect): visitors on any URL but the
+ * home page are sent home; the home page is rendered as the maintenance page further down.
+ */
+add_action('wp', function () {
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron() || is_robots() || is_favicon() || !bl_site_maintenance_on()) return;
+    if (defined('REST_REQUEST') && REST_REQUEST) return;
+    if (is_front_page() && !is_paged() && bl_site_request_slug() === '') return;
+    do_action('litespeed_control_set_nocache', 'bl maintenance');
+    nocache_headers();
+    wp_redirect(home_url('/'), 302, 'BrandLift');
+    exit;
+}, -1000);
 
+/* ------------------------------------------------------------------ render */
+
+function bl_site_render($key, $status = 200) {
     $site = bl_site_manifest();
-    $html = @file_get_contents(bl_site_path('pages/' . $key . '.html'));
-    if (!$html || empty($site['pages'][$key])) return; // Missing build: fall back to WordPress.
+    $html = $site ? @file_get_contents(bl_site_path('pages/' . $key . '.html')) : false;
+    if (!$html || empty($site['pages'][$key])) return false; // Missing build: let the caller fall back.
 
     $slots = $key === 'blog' ? bl_site_blog_slots() : ($key === 'post' ? bl_site_post_slots() : []);
     $html = preg_replace_callback('/<!--BL:([a-z0-9-]+)-->/', fn($m) => $slots[$m[1]] ?? '', $html);
@@ -289,6 +302,11 @@ add_action('template_redirect', function () {
     add_filter('script_loader_tag', 'bl_site_drop_script', 10, 2);
     remove_action('wp_head', '_wp_render_title_tag', 1);
     add_filter('body_class', fn($classes) => array_merge($classes, ['bl-heroui-site', 'bl-page-' . $key]));
+
+    if ($status !== 200) {
+        status_header($status);
+        if ($status === 503) header('Retry-After: 3600');
+    }
 
     $head = implode("\n", array_merge($site['head'] ?? [], $site['pages'][$key]['head'] ?? []));
     ?><!doctype html>
@@ -307,7 +325,32 @@ add_action('template_redirect', function () {
 <?php wp_footer(); ?>
 </body>
 </html><?php
-    exit;
+    return true;
+}
+
+add_action('template_redirect', function () {
+    if (is_admin() || wp_doing_ajax() || is_feed() || is_embed() || is_preview()) return;
+    if (is_robots() || is_favicon()) return;
+
+    if (bl_site_maintenance_on()) {
+        do_action('litespeed_control_set_nocache', 'bl maintenance');
+        nocache_headers();
+        if (!bl_site_render('maintenance', 503)) {
+            wp_die('We are upgrading our site and will be back shortly.', 'Scheduled maintenance', ['response' => 503]);
+        }
+        exit;
+    }
+
+    $slug = bl_site_request_slug();
+    $redirects = bl_site_redirects();
+    if (isset($redirects[$slug]) && get_option('bl_site_enabled', '1') === '1') {
+        wp_safe_redirect(home_url($redirects[$slug]), 301, 'BrandLift');
+        exit;
+    }
+
+    if (!bl_site_enabled()) return;
+    $key = bl_site_resolve_key();
+    if ($key !== null && bl_site_render($key)) exit;
 }, 1);
 
 /* ------------------------------------------------------------------ leads */

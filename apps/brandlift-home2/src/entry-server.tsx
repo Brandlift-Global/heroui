@@ -14,7 +14,7 @@ export const render = async (key: PageKey) => {
 
   return renderToString(
     <StrictMode>
-      <Shell path={pages[key].path}>
+      <Shell bare={"bare" in pages[key]} path={pages[key].path}>
         <Page />
       </Shell>
     </StrictMode>,

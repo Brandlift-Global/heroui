@@ -5,6 +5,7 @@
  *  - "post"         any single blog post (body filled by WordPress)
  *  - "blog"         the blog page, category/tag/author archives and search
  *  - "404"          not found
+ * `bare` pages render without the site header and footer.
  */
 export const pages = {
   about: {path: "/about/", title: "About", wp: "page:about"},
@@ -29,6 +30,7 @@ export const pages = {
   },
   home: {path: "/", title: "Home", wp: "front"},
   "how-it-works": {path: "/how-it-works/", title: "How It Works", wp: "page:how-it-works"},
+  maintenance: {bare: true, path: "/maintenance/", title: "Maintenance", wp: "page:maintenance"},
   notfound: {path: "", title: "Page not found", wp: "404"},
   post: {path: "/blog/", title: "Post", wp: "post"},
   privacy: {path: "/privacy/", title: "Privacy Policy", wp: "page:privacy"},

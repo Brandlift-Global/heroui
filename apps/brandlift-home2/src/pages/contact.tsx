@@ -1,17 +1,18 @@
 import {Clock, Envelope, Globe} from "@gravity-ui/icons";
 import {Card} from "@heroui/react";
 
-import {CONTACT_EMAIL} from "../data";
 import {CtaBanner, Grad, Heading, Section, Steps} from "../kit";
 import {LeadForm} from "../lead-form";
+import {MAIL_FALLBACK} from "../mail";
 import {Container, Eyebrow, Photo} from "../ui";
 
 const channels = [
   {
     body: "We reply within 24 hours",
-    href: `mailto:${CONTACT_EMAIL}`,
+    href: MAIL_FALLBACK,
     icon: Envelope,
-    title: CONTACT_EMAIL,
+    mail: true,
+    title: "Email our team",
   },
   {body: "Working with brands worldwide", icon: Globe, title: "Remote-first, globally"},
   {body: "Clear, no-pressure plan", icon: Clock, title: "One business day"},
@@ -65,6 +66,7 @@ const Contact = () => (
                   {c.href ? (
                     <a
                       className="bl-glass flex items-center gap-4 rounded-2xl px-4 py-3 no-underline transition-transform hover:-translate-y-0.5"
+                      data-bl-mail={"mail" in c ? "Website enquiry" : undefined}
                       href={c.href}
                     >
                       {inner}

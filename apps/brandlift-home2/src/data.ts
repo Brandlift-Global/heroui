@@ -1,5 +1,3 @@
-export const CONTACT_EMAIL = "hello@brandliftglobal.com";
-
 export const LOGO_URL = `${import.meta.env.BASE_URL}img/logo.webp`;
 export const HERO_IMAGE_URL =
   "https://brandliftglobal.com/wp-content/uploads/bl-clone/hero-team.jpg";

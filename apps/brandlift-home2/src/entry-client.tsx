@@ -4,6 +4,7 @@ import {StrictMode} from "react";
 import {createRoot, hydrateRoot} from "react-dom/client";
 
 import {Shell} from "./layout/shell";
+import {bindMailLinks} from "./mail";
 import {loaders} from "./pages/load";
 import {pages} from "./pages/registry";
 import {SlotProvider, readSlots} from "./wp";
@@ -20,7 +21,7 @@ const boot = async () => {
   const app = (
     <StrictMode>
       <SlotProvider value={slots}>
-        <Shell path={pages[key].path}>
+        <Shell bare={"bare" in pages[key]} path={pages[key].path}>
           <Page />
         </Shell>
       </SlotProvider>
@@ -32,4 +33,5 @@ const boot = async () => {
   root.classList.remove("no-js");
 };
 
+bindMailLinks();
 void boot();

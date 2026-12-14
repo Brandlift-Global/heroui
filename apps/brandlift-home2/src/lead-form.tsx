@@ -17,7 +17,7 @@ import {
 } from "@heroui/react";
 import {useEffect, useRef, useState} from "react";
 
-import {CONTACT_EMAIL} from "./data";
+import {MAIL_FALLBACK} from "./mail";
 
 const ENDPOINT = "/wp-json/bl/v1/lead";
 
@@ -87,7 +87,7 @@ export const LeadForm = ({kind}: {kind: "contact" | "audit"}) => {
         </TextField>
         <TextField fullWidth isRequired autoComplete="email" name="email" type="email">
           <Label>Email</Label>
-          <Input placeholder="jane@company.com" />
+          <Input placeholder="Your work email" />
           <FieldError />
         </TextField>
       </div>
@@ -149,9 +149,13 @@ export const LeadForm = ({kind}: {kind: "contact" | "audit"}) => {
           <Alert.Content>
             <Alert.Title>We couldn&apos;t send that</Alert.Title>
             <Alert.Description>
-              {error} You can also email us at{" "}
-              <a className="font-semibold underline" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
+              {error} You can also{" "}
+              <a
+                className="font-semibold underline"
+                data-bl-mail="Website enquiry"
+                href={MAIL_FALLBACK}
+              >
+                email our team
               </a>
               .
             </Alert.Description>

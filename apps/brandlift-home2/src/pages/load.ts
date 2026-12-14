@@ -15,6 +15,7 @@ export const loaders: Record<PageKey, () => Promise<PageModule>> = {
   geo: () => import("./geo"),
   home: () => import("./home"),
   "how-it-works": () => import("./how-it-works"),
+  maintenance: () => import("./maintenance"),
   notfound: () => import("./not-found"),
   post: () => import("./post"),
   privacy: () => import("./privacy"),
