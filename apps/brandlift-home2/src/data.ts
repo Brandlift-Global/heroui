@@ -250,12 +250,6 @@ export const footerColumns = [
   },
 ];
 
-export const socials = [
-  {href: "https://www.linkedin.com/company/brandliftglobal", label: "LinkedIn"},
-  {href: "https://www.facebook.com/brandliftglobal", label: "Facebook"},
-  {href: "https://www.instagram.com/brandliftglobal", label: "Instagram"},
-] as const;
-
 /** Edited Unsplash photos in public/img: display size in CSS px (files are 2x). */
 export const photos = {
   "about-story": [560, 420],

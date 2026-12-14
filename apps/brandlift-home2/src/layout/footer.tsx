@@ -1,9 +1,9 @@
 import {ArrowRight, Envelope, Globe} from "@gravity-ui/icons";
 import {Separator} from "@heroui/react";
 
-import {LOGO_URL, footerColumns, socials} from "../data";
+import {LOGO_URL, footerColumns} from "../data";
 import {MAIL_FALLBACK} from "../mail";
-import {Container, LinkButton, SocialIcon} from "../ui";
+import {Container, LinkButton} from "../ui";
 
 export const Footer = () => (
   <footer className="bl-noise-dark relative isolate overflow-hidden text-white">
@@ -62,20 +62,6 @@ export const Footer = () => (
             <span className="flex items-center gap-2">
               <Globe height={15} width={15} /> Remote-first, working worldwide
             </span>
-          </div>
-          <div className="flex gap-2">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                aria-label={s.label}
-                className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
-                href={s.href}
-                rel="noopener"
-                target="_blank"
-              >
-                <SocialIcon name={s.label} />
-              </a>
-            ))}
           </div>
         </div>
         {footerColumns.map((col) => (

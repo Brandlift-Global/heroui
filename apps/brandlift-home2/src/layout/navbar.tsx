@@ -22,16 +22,8 @@ import {
 import {Accordion, Avatar, Button, Drawer, Popover} from "@heroui/react";
 import {useEffect, useRef, useState} from "react";
 
-import {
-  LOGO_URL,
-  aboutMenu,
-  exploreMenu,
-  resourcesMenu,
-  servicesMenu,
-  socials,
-  topLinks,
-} from "../data";
-import {Container, LinkButton, SocialIcon, cx} from "../ui";
+import {LOGO_URL, aboutMenu, exploreMenu, resourcesMenu, servicesMenu, topLinks} from "../data";
+import {Container, LinkButton, cx} from "../ui";
 
 const icons: Record<string, typeof Palette> = {
   "/about/": Persons,
@@ -239,20 +231,6 @@ const MobileMenu = () => (
             <LinkButton className="w-full" href="/contact/">
               Get started <ArrowRight height={16} width={16} />
             </LinkButton>
-            <div className="flex items-center justify-center gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  aria-label={s.label}
-                  className="text-body grid size-10 place-items-center rounded-full border border-border hover:border-accent hover:text-accent"
-                  href={s.href}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  <SocialIcon name={s.label} />
-                </a>
-              ))}
-            </div>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>
