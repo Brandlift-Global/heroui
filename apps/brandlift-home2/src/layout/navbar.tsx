@@ -1,4 +1,5 @@
 import type {NavLink} from "../data";
+import type {PointerEvent as ReactPointerEvent} from "react";
 
 import {
   ArrowRight,
@@ -95,7 +96,10 @@ const MenuColumn = ({
 
 const MegaTrigger = ({active, label}: {label: string; active?: boolean}) => (
   <Button
-    className={cx("gap-1 font-semibold", active ? "text-accent" : "text-body")}
+    className={cx(
+      "relative gap-1 font-semibold hover:bg-transparent data-[hovered=true]:bg-transparent data-[pressed=true]:bg-transparent",
+      active ? "text-accent" : "text-body",
+    )}
     size="sm"
     variant="ghost"
   >
@@ -242,9 +246,36 @@ const MobileMenu = () => (
 const serviceHrefs = new Set(servicesMenu.map((s) => s.href).concat("/services/"));
 const companyHrefs = new Set([...aboutMenu, ...resourcesMenu].map((s) => s.href));
 
+/** A soft highlight that glides to whichever menu item the pointer is over. */
+const useNavLens = () => {
+  const navRef = useRef<HTMLElement>(null);
+  const lensRef = useRef<HTMLSpanElement>(null);
+
+  const move = (event: ReactPointerEvent<HTMLElement>) => {
+    const nav = navRef.current;
+    const lens = lensRef.current;
+    const item = (event.target as Element).closest<HTMLElement>("a, button");
+
+    if (!nav || !lens || !item || !nav.contains(item)) return;
+    const navBox = nav.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+
+    lens.style.setProperty("--lx", `${box.left - navBox.left}px`);
+    lens.style.setProperty("--lw", `${box.width}px`);
+    lens.dataset["on"] = "true";
+  };
+
+  const hide = () => {
+    if (lensRef.current) lensRef.current.dataset["on"] = "false";
+  };
+
+  return {hide, lensRef, move, navRef};
+};
+
 export const Navbar = ({path = "/"}: {path?: string}) => {
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef<HTMLSpanElement>(null);
+  const lens = useNavLens();
 
   useEffect(() => {
     let raf = 0;
@@ -253,7 +284,7 @@ export const Navbar = ({path = "/"}: {path?: string}) => {
       raf = requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
 
-        setScrolled(window.scrollY > 8);
+        setScrolled(window.scrollY > 24);
         barRef.current?.style.setProperty(
           "--bl-progress",
           String(max > 0 ? Math.min(1, window.scrollY / max) : 0),
@@ -273,58 +304,60 @@ export const Navbar = ({path = "/"}: {path?: string}) => {
   }, []);
 
   return (
-    <header
-      className={cx(
-        "bg-page/85 sticky top-[var(--wp-admin--admin-bar--height,0px)] z-50 border-b backdrop-blur-xl transition-shadow",
-        scrolled ? "border-border shadow-[0_4px_24px_rgb(15_23_42/0.06)]" : "border-transparent",
-      )}
-    >
-      <Container className="flex h-[72px] items-center gap-6">
-        <a aria-label="BrandLift Global home" className="shrink-0" href="/">
-          <img
-            alt="BrandLift Global"
-            className="bl-logo h-8 w-auto sm:h-9"
-            height={36}
-            src={LOGO_URL}
-            width={260}
-          />
-        </a>
-        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-          <ServicesMenu active={serviceHrefs.has(path)} />
-          <CompanyMenu active={companyHrefs.has(path) && !topLinks.some((l) => l.href === path)} />
-          {topLinks.map((link) => (
-            <a
-              key={link.href}
-              aria-current={link.href === path ? "page" : undefined}
-              className={cx(
-                "rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors hover:text-accent",
-                link.href === path ? "text-accent" : "text-body",
-              )}
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <a
-            className="text-body hidden rounded-lg px-3 py-2 text-sm font-semibold no-underline hover:text-accent xl:inline-flex"
-            href="/free-audit/"
-          >
-            Free audit
+    <header className="bl-header" data-scrolled={scrolled}>
+      <div className="bl-nav">
+        <Container className="bl-nav-inner flex items-center gap-6">
+          <a aria-label="BrandLift Global home" className="shrink-0" href="/">
+            <img
+              alt="BrandLift Global"
+              className="bl-logo bl-nav-logo h-8 w-auto sm:h-9"
+              height={36}
+              src={LOGO_URL}
+              width={260}
+            />
           </a>
-          <ThemeToggle />
-          <LinkButton className="hidden rounded-xl sm:inline-flex" href="/contact/" size="sm">
-            Get started <ArrowRight height={14} width={14} />
-          </LinkButton>
-          <MobileMenu />
-        </div>
-      </Container>
-      <span
-        ref={barRef}
-        aria-hidden="true"
-        className="bl-progress absolute inset-x-0 bottom-[-1px] h-[2px] bg-[linear-gradient(90deg,#6440E8,#A855F7,#EC4899)]"
-      />
+          <nav
+            ref={lens.navRef}
+            aria-label="Main"
+            className="bl-nav-links relative hidden flex-1 items-center justify-center gap-1 lg:flex"
+            onPointerLeave={lens.hide}
+            onPointerOver={lens.move}
+          >
+            <span ref={lens.lensRef} aria-hidden="true" className="bl-nav-lens" data-on="false" />
+            <ServicesMenu active={serviceHrefs.has(path)} />
+            <CompanyMenu
+              active={companyHrefs.has(path) && !topLinks.some((l) => l.href === path)}
+            />
+            {topLinks.map((link) => (
+              <a
+                key={link.href}
+                aria-current={link.href === path ? "page" : undefined}
+                className={cx(
+                  "relative rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors hover:text-accent",
+                  link.href === path ? "text-accent" : "text-body",
+                )}
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <a
+              className="text-body hidden rounded-lg px-3 py-2 text-sm font-semibold no-underline hover:text-accent xl:inline-flex"
+              href="/free-audit/"
+            >
+              Free audit
+            </a>
+            <ThemeToggle />
+            <LinkButton className="hidden rounded-xl sm:inline-flex" href="/contact/" size="sm">
+              Get started <ArrowRight height={14} width={14} />
+            </LinkButton>
+            <MobileMenu />
+          </div>
+        </Container>
+        <span ref={barRef} aria-hidden="true" className="bl-progress bl-nav-progress" />
+      </div>
     </header>
   );
 };

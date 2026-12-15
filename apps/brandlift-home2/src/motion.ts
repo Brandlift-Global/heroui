@@ -6,7 +6,6 @@
  * - Glow: sections with `data-glow` get a large cursor-following light.
  * - Tilt: `data-tilt` elements lean toward the cursor in 3D.
  * - Magnet: primary buttons drift slightly toward the cursor.
- * - Scroll progress: a thin brand-gradient bar at the top of long pages.
  *
  * Everything only writes CSS custom properties; styles.css decides what they do, and turns the
  * movement off for prefers-reduced-motion and touch-only devices.
@@ -102,27 +101,4 @@ export const initMotion = () => {
     release(magnet, ["--tx", "--ty"]);
     tilted = magnet = null;
   });
-
-  // Scroll progress bar, outside the React root so hydration never sees it.
-  const bar = document.createElement("div");
-
-  bar.className = "bl-scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-      bar.classList.toggle("is-on", max > 400 && window.scrollY > 8);
-    });
-  };
-
-  window.addEventListener("scroll", onScroll, {passive: true});
-  window.addEventListener("resize", onScroll, {passive: true});
-  onScroll();
 };
