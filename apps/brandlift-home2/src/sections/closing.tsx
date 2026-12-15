@@ -2,6 +2,7 @@ import {ArrowRight, Calendar, CircleCheck, Clock, Magnifier} from "@gravity-ui/i
 import {Chip, Separator} from "@heroui/react";
 
 import {faqs} from "../data";
+import {ParticleField} from "../fx";
 import {FaqSection} from "../kit";
 import {Container, LinkButton, Photo, Reveal} from "../ui";
 
@@ -25,6 +26,9 @@ export const Cta = () => (
             slot="cta-bg"
           />
           <div aria-hidden="true" className="bl-photo-veil absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10">
+            <ParticleField className="opacity-50" density={0.5} />
+          </div>
           <div className="grid gap-12 px-6 py-14 text-white sm:px-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-16 lg:py-20">
             <div className="flex flex-col items-start gap-6">
               <Chip className="bg-white/15 font-semibold text-white" size="md">
@@ -56,7 +60,7 @@ export const Cta = () => (
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-md rounded-[28px] border border-white/20 bg-white/10 p-7 backdrop-blur-xl">
+            <div className="bl-beam bl-spot relative mx-auto w-full max-w-md rounded-[28px] border border-white/20 bg-white/10 p-7 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <span className="grid size-11 place-items-center rounded-xl bg-white/20">
                   <Magnifier height={20} width={20} />

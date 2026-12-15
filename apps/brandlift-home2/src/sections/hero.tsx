@@ -15,7 +15,8 @@ import {
 import {Chip} from "@heroui/react";
 
 import {trustedBrands} from "../data";
-import {Container, Eyebrow, LinkButton, Photo, cx} from "../ui";
+import {LiveBars, ParticleField, SplitWords, TypeLine} from "../fx";
+import {Container, CountUp, Eyebrow, LinkButton, Photo, cx} from "../ui";
 
 const activityBars = [40, 72, 88, 58, 76, 52, 32];
 const avatars = ["avatar-1", "avatar-2", "avatar-3", "avatar-4"] as const;
@@ -28,10 +29,19 @@ export const Stars = ({size = 14}: {size?: number}) => (
   </span>
 );
 
+const heroStatus = [
+  "New lead captured → CRM synced",
+  "Mentioned in an AI answer",
+  "Page loaded in 0.8s",
+  "Follow-up email sent",
+  "Weekly report delivered",
+];
+
 export const Hero = () => (
-  <section className="bg-soft relative isolate overflow-hidden">
+  <section data-glow className="bg-soft relative isolate overflow-hidden">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
+      <ParticleField className="opacity-70" />
       <div className="bl-orb top-[-12%] left-[-10%] size-[460px] bg-violet-300" />
       <div
         className="bl-orb top-[18%] right-[-12%] size-[520px] bg-indigo-300"
@@ -48,12 +58,9 @@ export const Hero = () => (
         <div className="bl-enter">
           <Eyebrow>Your growth partner</Eyebrow>
         </div>
-        <h1
-          className="bl-enter text-ink text-[2.5rem] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[4rem]"
-          style={{animationDelay: "80ms"}}
-        >
-          We build brands, websites &amp; automations that{" "}
-          <span className="relative inline-block">
+        <h1 className="text-ink text-[2.5rem] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
+          <SplitWords delay={80} text="We build brands, websites & automations that" />{" "}
+          <span className="bl-word relative inline-block" style={{animationDelay: "500ms"}}>
             <span className="bl-grad-text">grow your business</span>
             <svg
               aria-hidden="true"
@@ -125,68 +132,79 @@ export const Hero = () => (
         className="bl-enter relative mx-auto w-full max-w-[520px] lg:mr-4"
         style={{animationDelay: "180ms"}}
       >
-        <div
-          aria-hidden="true"
-          className="bl-dots absolute -top-7 -right-7 hidden h-40 w-40 text-violet-300 sm:block"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -inset-6 -z-10 rounded-[48px] bg-gradient-to-br from-violet-300/50 via-indigo-200/40 to-fuchsia-200/50 blur-3xl"
-        />
-        <Photo
-          priority
-          alt="BrandLift Global team collaborating on a client project"
-          className="relative w-full drop-shadow-[0_30px_45px_rgb(83_49_201/0.22)]"
-          slot="hero-main"
-        />
+        <div data-tilt className="relative">
+          <div
+            aria-hidden="true"
+            className="bl-dots absolute -top-7 -right-7 hidden h-40 w-40 text-violet-300 sm:block"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -inset-6 -z-10 rounded-[48px] bg-gradient-to-br from-violet-300/50 via-indigo-200/40 to-fuchsia-200/50 blur-3xl"
+          />
+          <Photo
+            priority
+            alt="BrandLift Global team collaborating on a client project"
+            className="relative w-full drop-shadow-[0_30px_45px_rgb(83_49_201/0.22)]"
+            slot="hero-main"
+          />
 
-        <div className="absolute -bottom-12 -left-3 sm:-left-12">
-          <div className="rounded-full bg-[conic-gradient(from_200deg,#6440E8,#A855F7,#EC4899,#6440E8)] p-[3px] shadow-[0_20px_40px_rgb(83_49_201/0.3)]">
-            <div className="bg-card rounded-full p-1.5">
-              <Photo
-                alt="Business owner reviewing results on a laptop"
-                className="size-28 sm:size-40"
-                slot="hero-inset"
+          <div className="absolute -bottom-12 -left-3 sm:-left-12">
+            <div className="relative isolate rounded-full p-[3px] shadow-[0_20px_40px_rgb(83_49_201/0.3)]">
+              <span
+                aria-hidden="true"
+                className="bl-spin absolute inset-0 -z-10 rounded-full bg-[conic-gradient(from_200deg,#6440E8,#A855F7,#EC4899,#6440E8)]"
               />
+              <div className="bg-card rounded-full p-1.5">
+                <Photo
+                  alt="Business owner reviewing results on a laptop"
+                  className="size-28 sm:size-40"
+                  slot="hero-inset"
+                />
+              </div>
+            </div>
+            <span className="absolute right-1 bottom-2 flex items-center gap-1.5 rounded-full border-2 border-white bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-md sm:right-3 sm:bottom-4">
+              <span className="bg-card size-1.5 animate-pulse rounded-full" />
+              Live
+            </span>
+          </div>
+
+          <div className="bl-glass bl-bob absolute top-8 -right-2 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-10">
+            <span className="grid size-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
+              <ArrowUp height={18} width={18} />
+            </span>
+            <div>
+              <p className="text-ink text-[15px] leading-tight font-extrabold">
+                <CountUp value="+32%" /> growth
+              </p>
+              <p className="text-xs text-muted">this month</p>
             </div>
           </div>
-          <span className="absolute right-1 bottom-2 flex items-center gap-1.5 rounded-full border-2 border-white bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-md sm:right-3 sm:bottom-4">
-            <span className="bg-card size-1.5 animate-pulse rounded-full" />
-            Live
-          </span>
-        </div>
 
-        <div className="bl-glass bl-bob absolute top-8 -right-2 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-10">
-          <span className="grid size-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
-            <ArrowUp height={18} width={18} />
-          </span>
-          <div>
-            <p className="text-ink text-[15px] leading-tight font-extrabold">+32% growth</p>
-            <p className="text-xs text-muted">this month</p>
+          <div
+            className="bl-glass bl-bob bl-beam absolute -right-2 bottom-10 w-48 rounded-2xl p-4 sm:-right-12 sm:w-52"
+            style={{animationDelay: "-3s"}}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-ink text-sm font-bold">Activity</span>
+              <Chip color="success" size="sm" variant="soft">
+                +12%
+              </Chip>
+            </div>
+            <LiveBars initial={activityBars} />
           </div>
-        </div>
 
-        <div
-          className="bl-glass bl-bob absolute -right-2 bottom-10 w-48 rounded-2xl p-4 sm:-right-12 sm:w-52"
-          style={{animationDelay: "-3s"}}
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-ink text-sm font-bold">Activity</span>
-            <Chip color="success" size="sm" variant="soft">
-              +12%
-            </Chip>
-          </div>
-          <div className="flex h-14 items-end gap-1.5">
-            {activityBars.map((h, i) => (
-              <div
-                key={i}
-                className={cx(
-                  "bl-bar flex-1 rounded-md",
-                  i > 0 && i < 6 ? "from-brand bg-gradient-to-t to-violet-400" : "bg-slate-200",
-                )}
-                style={{animationDelay: `${500 + i * 80}ms`, height: `${h}%`}}
-              />
-            ))}
+          <div
+            className="bl-glass bl-bob absolute -top-6 left-2 hidden max-w-[260px] items-center gap-2.5 rounded-xl px-3.5 py-2.5 sm:-left-8 sm:flex"
+            style={{animationDelay: "-1.5s"}}
+          >
+            <span className="relative flex size-2 shrink-0">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
+            <TypeLine
+              className="text-ink font-mono text-[12px] font-semibold whitespace-nowrap"
+              lines={heroStatus}
+            />
           </div>
         </div>
       </div>

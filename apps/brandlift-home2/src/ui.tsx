@@ -16,7 +16,7 @@ export const Container = ({className, ...props}: ComponentProps<"div">) => (
 
 export const Eyebrow = ({children}: {children: ReactNode}) => (
   <Chip className="gap-2 px-3 py-1 font-semibold" color="accent" size="md" variant="soft">
-    <span className="size-1.5 rounded-full bg-accent" />
+    <span className="bl-ping size-1.5 rounded-full bg-accent" />
     {children}
   </Chip>
 );

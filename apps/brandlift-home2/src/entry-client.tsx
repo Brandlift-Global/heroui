@@ -5,6 +5,7 @@ import {createRoot, hydrateRoot} from "react-dom/client";
 
 import {Shell} from "./layout/shell";
 import {bindMailLinks} from "./mail";
+import {initMotion} from "./motion";
 import {loaders} from "./pages/load";
 import {pages} from "./pages/registry";
 import {initTheme} from "./theme";
@@ -36,4 +37,5 @@ const boot = async () => {
 
 bindMailLinks();
 initTheme();
+initMotion();
 void boot();

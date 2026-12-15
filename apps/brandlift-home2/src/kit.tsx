@@ -4,6 +4,7 @@ import type {ReactNode} from "react";
 import {ArrowRight, Check, ChevronDown, CircleCheck, Comment} from "@gravity-ui/icons";
 import {Accordion, Breadcrumbs, Card, Chip} from "@heroui/react";
 
+import {ParticleField} from "./fx";
 import {Container, CountUp, Eyebrow, LinkButton, Photo, Reveal, cx} from "./ui";
 
 export type IconType = typeof Check;
@@ -112,9 +113,10 @@ export const PageHero = ({
   aside?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="bg-soft relative isolate overflow-hidden">
+  <section data-glow className="bg-soft relative isolate overflow-hidden">
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <div className="bl-grid-bg absolute inset-0" />
+      <ParticleField className="opacity-60" density={0.7} />
       <div className="bl-orb top-[-20%] left-[-8%] size-[440px] bg-violet-300" />
       <div
         className="bl-orb top-[10%] right-[-12%] size-[480px] bg-indigo-200"
@@ -188,7 +190,9 @@ export const PageHero = ({
           className="bl-enter relative mx-auto w-full max-w-[540px]"
           style={{animationDelay: "180ms"}}
         >
-          {aside}
+          <div data-tilt className="relative">
+            {aside}
+          </div>
         </div>
       ) : null}
     </Container>
@@ -446,9 +450,13 @@ export const CtaBanner = ({
   <section className="bg-page py-24 sm:py-28">
     <Container>
       <Reveal>
-        <div className="bl-deep-grad bl-on-brand relative isolate overflow-hidden rounded-[32px] px-6 py-16 text-center text-white sm:px-12 lg:py-20">
+        <div
+          data-glow
+          className="bl-deep-grad bl-on-brand bl-beam relative isolate overflow-hidden rounded-[32px] px-6 py-16 text-center text-white sm:px-12 lg:py-20"
+        >
           <div aria-hidden="true" className="absolute inset-0 -z-10">
             <div className="bl-grid-dark absolute inset-0" />
+            <ParticleField className="opacity-50" density={0.5} />
             <div className="bl-orb top-[-40%] right-[5%] size-[380px] bg-fuchsia-500/50" />
             <div
               className="bl-orb bottom-[-45%] left-[-5%] size-[420px] bg-indigo-400/50"

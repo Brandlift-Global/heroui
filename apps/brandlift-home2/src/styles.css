@@ -99,6 +99,10 @@
   --bl-accent-ink: #6440e8;
   --bl-text-grad: linear-gradient(135deg, #0f172a 0%, #3b1f8e 45%, #7c3aed 80%, #a855f7 100%);
   --bl-hero-grad: linear-gradient(120deg, #6440e8, #8b5cf6 45%, #c026d3);
+  --bl-accent-loop: linear-gradient(90deg, #6440e8, #8b5cf6, #a855f7, #8b5cf6, #6440e8);
+  --bl-hero-loop: linear-gradient(90deg, #6440e8, #8b5cf6, #c026d3, #8b5cf6, #6440e8);
+  --bl-particle: 100, 64, 232;
+  --bl-particle-alpha: 0.2;
   /* Brand bands (CTA, audit card): vivid violet in light, deep violet in dark. */
   --bl-deep-grad: linear-gradient(135deg, #5b34e0 0%, #6d3df0 50%, #9b5cf6 100%);
   --bl-photo-veil: linear-gradient(
@@ -125,6 +129,10 @@ html[data-theme="dark"] {
   --bl-accent-ink: #a78bfa;
   --bl-text-grad: linear-gradient(135deg, #f3f1ff 0%, #c4b5fd 45%, #a78bfa 75%, #e879f9 100%);
   --bl-hero-grad: linear-gradient(120deg, #c4b5fd, #a78bfa 45%, #f0abfc);
+  --bl-accent-loop: linear-gradient(90deg, #a78bfa, #c084fc, #e9d5ff, #c084fc, #a78bfa);
+  --bl-hero-loop: linear-gradient(90deg, #c4b5fd, #a78bfa, #f0abfc, #a78bfa, #c4b5fd);
+  --bl-particle: 167, 139, 250;
+  --bl-particle-alpha: 0.34;
   --bl-deep-grad: linear-gradient(135deg, #1e1452 0%, #4326a0 55%, #6440e8 100%);
   --bl-photo-veil: linear-gradient(
     100deg,
@@ -250,18 +258,14 @@ body {
   animation: bl-grad-shift 8s ease-in-out infinite;
 }
 
+/* Accent words: a looping gradient that slowly shimmers across the text. */
 .bl-accent-text {
-  background: var(--bl-grad);
-}
-
-html[data-theme="dark"] .bl-accent-text {
-  background-image: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
-}
-
-.bl-accent-text {
+  background-image: var(--bl-accent-loop);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: bl-shimmer 7s linear infinite;
 }
 
 .bl-grid-bg {
@@ -294,10 +298,12 @@ html[data-theme="dark"] .bl-orb {
 }
 
 .bl-hero-grad {
-  background: var(--bl-hero-grad);
+  background-image: var(--bl-hero-loop);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: bl-shimmer 6s linear infinite;
 }
 
 .bl-deep-grad {
@@ -340,21 +346,25 @@ html[data-theme="dark"] .bl-theme-icon--moon {
 
 .bl-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(28px) scale(0.985);
+  filter: blur(6px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.8s ease,
+    filter 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .bl-reveal.is-in {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 /* Prerendered HTML must stay visible if scripts never run. */
 .no-js .bl-reveal {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 .bl-bar {
@@ -406,6 +416,7 @@ html[data-theme="dark"] .bl-theme-icon--moon {
   .bl-reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }
@@ -514,6 +525,354 @@ html[data-theme="dark"] .bl-noise-dark {
   .bl-draw path {
     animation: none;
     stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- motion layer (pointer effects are driven by src/motion.ts) ---------- */
+@property --bl-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.bl-on-brand {
+  --bl-particle: 255, 255, 255;
+  --bl-particle-alpha: 0.32;
+}
+
+/* Headline words that blur and rise in one by one */
+.bl-word {
+  display: inline-block;
+  animation: bl-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Cursor spotlight on cards */
+#bl-site .card::after,
+.bl-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(124 92 255 / 0.12),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#bl-site .card:hover::after,
+.bl-spot:hover::after {
+  opacity: 1;
+}
+
+html[data-theme="dark"] #bl-site .card::after,
+html[data-theme="dark"] .bl-spot::after,
+.bl-on-brand .bl-spot::after {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(196 181 253 / 0.14),
+    transparent 45%
+  );
+}
+
+/* Large light that follows the cursor across a hero */
+[data-glow]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    640px circle at var(--gx, 50%) var(--gy, 30%),
+    rgb(124 92 255 / 0.14),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+[data-glow]:hover::before {
+  opacity: 1;
+}
+
+html[data-theme="dark"] [data-glow]::before {
+  background: radial-gradient(
+    640px circle at var(--gx, 50%) var(--gy, 30%),
+    rgb(139 92 246 / 0.22),
+    transparent 60%
+  );
+}
+
+/* 3D tilt toward the cursor */
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Primary buttons: magnetic drift + a light sweep every few seconds */
+#bl-site .button--primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  translate: var(--tx, 0px) var(--ty, 0px);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+
+#bl-site .button--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  animation: bl-shine 6s ease-in-out infinite;
+}
+
+/* Glowing beam that travels around a card's border */
+.bl-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--bl-angle),
+    transparent 0 62%,
+    rgb(167 139 250 / 0.9) 76%,
+    #8b5cf6 84%,
+    #e879f9 90%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bl-beam 5s linear infinite;
+}
+
+/* Spinning gradient ring (behind avatar photos) */
+.bl-spin {
+  animation: bl-spin 6s linear infinite;
+}
+
+/* Slow concentric orbit rings */
+.bl-orbit {
+  animation: bl-spin 60s linear infinite;
+}
+
+.bl-orbit--rev {
+  animation-direction: reverse;
+  animation-duration: 90s;
+}
+
+/* Grids drift slowly, process lines carry "data" */
+.bl-grid-bg {
+  animation: bl-grid-pan 22s linear infinite;
+}
+
+.bl-grid-dark {
+  animation: bl-grid-pan-lg 26s linear infinite;
+}
+
+.bl-dashed-x {
+  animation: bl-dash 0.9s linear infinite;
+}
+
+.bl-wire {
+  background-image:
+    linear-gradient(to bottom, transparent, rgb(196 181 253), transparent),
+    linear-gradient(to bottom, rgb(100 64 232 / 0.55), rgb(100 64 232 / 0.12));
+  background-size:
+    100% 45%,
+    100% 100%;
+  background-repeat: no-repeat;
+  animation: bl-wire 1.8s linear infinite;
+}
+
+/* Pulsing status dot */
+.bl-ping {
+  position: relative;
+}
+
+.bl-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: bl-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Typewriter caret */
+.bl-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: bl-blink 1s steps(1) infinite;
+}
+
+.bl-live-bar {
+  transition: height 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Scroll progress bar (injected by motion.ts) */
+.bl-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #6440e8, #a855f7, #ec4899);
+  box-shadow: 0 0 12px rgb(168 85 247 / 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bl-scroll-progress.is-on {
+  opacity: 1;
+}
+
+@keyframes bl-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+}
+
+@keyframes bl-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes bl-shine {
+  0%,
+  72% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes bl-beam {
+  to {
+    --bl-angle: 360deg;
+  }
+}
+
+@keyframes bl-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes bl-grid-pan {
+  to {
+    background-position:
+      48px 48px,
+      48px 48px;
+  }
+}
+
+@keyframes bl-grid-pan-lg {
+  to {
+    background-position:
+      56px 56px,
+      56px 56px;
+  }
+}
+
+@keyframes bl-dash {
+  to {
+    background-position-x: 12px;
+  }
+}
+
+@keyframes bl-wire {
+  from {
+    background-position:
+      0 -120%,
+      0 0;
+  }
+  to {
+    background-position:
+      0 220%,
+      0 0;
+  }
+}
+
+@keyframes bl-ping {
+  75%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes bl-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Smooth cross-fade between pages (browsers that support cross-document view transitions) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-word,
+  .bl-accent-text,
+  .bl-hero-grad,
+  .bl-spin,
+  .bl-orbit,
+  .bl-grid-bg,
+  .bl-grid-dark,
+  .bl-dashed-x,
+  .bl-wire,
+  .bl-ping::after,
+  .bl-caret,
+  #bl-site .button--primary::after {
+    animation: none;
+  }
+
+  .bl-beam::before {
+    display: none;
+  }
+
+  [data-tilt],
+  #bl-site .button--primary {
+    transform: none;
+    translate: none;
+  }
+
+  .bl-live-bar {
+    transition: none;
   }
 }
 
