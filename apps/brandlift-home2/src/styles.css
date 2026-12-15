@@ -292,7 +292,6 @@ html[data-theme="dark"] .bl-orb {
 .bl-glass {
   background: var(--bl-glass);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--bl-glass-edge);
   box-shadow: 0 18px 40px rgb(15 23 42 / 0.12);
 }
@@ -853,7 +852,6 @@ html[data-theme="dark"] {
   background-color: var(--bl-nav-glass);
   box-shadow: var(--bl-nav-shadow);
   backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
 
 .bl-header[data-scrolled="true"] .bl-nav::before {
