@@ -1,9 +1,10 @@
 /**
  * Email links without a readable address. The address is stored encoded and only assembled in the
- * browser when someone clicks, so it never appears in the page HTML for scrapers to collect.
+ * browser when a visitor points at, focuses or taps a link, so it never appears in the page HTML
+ * for scrapers to collect.
  *
- * Usage: any element with `data-bl-mail` (optionally `data-bl-mail="Subject"`) opens the mail app.
- * Its href is a fallback for crawlers and no-JS visitors.
+ * Usage: any element with `data-bl-mail` becomes a real `mailto:` link on interaction. Its href in
+ * the HTML is a fallback for crawlers and no-JS visitors.
  */
 const CODE = [
   96, 118, 112, 118, 121, 87, 117, 101, 118, 121, 115, 123, 126, 113, 99, 112, 123, 120, 117, 118,
@@ -12,22 +13,30 @@ const CODE = [
 
 export const MAIL_FALLBACK = "/contact/";
 
-const address = () => String.fromCharCode(...CODE.map((c) => c ^ 23));
+const mailto = () => `mailto:${String.fromCharCode(...CODE.map((c) => c ^ 23))}`;
 
-export const openMail = (subject?: string) => {
-  const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
+const mailLink = (target: EventTarget | null) =>
+  (target as Element | null)?.closest?.<HTMLAnchorElement>("a[data-bl-mail]") ?? null;
 
-  window.location.href = `mailto:${address()}${query}`;
+/** Swap in the real address so the browser shows and follows a normal mailto link. */
+const arm = (event: Event) => {
+  const link = mailLink(event.target);
+
+  if (link && !link.href.startsWith("mailto:")) link.setAttribute("href", mailto());
 };
 
-/** One delegated listener covers React components and static HTML alike. */
+/** Delegated listeners cover React components and static HTML alike. */
 export const bindMailLinks = () => {
+  for (const type of ["pointerover", "focusin", "touchstart"]) {
+    document.addEventListener(type, arm, {passive: true});
+  }
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
-    const link = (event.target as Element | null)?.closest?.<HTMLElement>("[data-bl-mail]");
+    const link = mailLink(event.target);
 
     if (!link) return;
     event.preventDefault();
-    openMail(link.dataset["blMail"] || undefined);
+    link.setAttribute("href", mailto());
+    window.location.href = mailto();
   });
 };

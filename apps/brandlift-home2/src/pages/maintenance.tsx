@@ -47,10 +47,10 @@ const Maintenance = () => (
       <div className="bl-enter flex items-center gap-2">
         <a
           className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold !text-white/85 no-underline transition-colors hover:bg-white/10 sm:flex"
-          data-bl-mail="Website enquiry"
+          data-bl-mail=""
           href={MAIL_FALLBACK}
         >
-          <Envelope height={15} width={15} /> Email us
+          <Envelope height={15} width={15} /> Send Email
         </a>
         <ThemeToggle tone="onDark" />
       </div>
@@ -103,11 +103,11 @@ const Maintenance = () => (
       >
         <LinkButton
           className="h-13 rounded-2xl px-7 text-[15px]"
-          data-bl-mail="Website enquiry"
+          data-bl-mail=""
           href={MAIL_FALLBACK}
           size="lg"
         >
-          <Envelope height={16} width={16} /> Email our team
+          <Envelope height={16} width={16} /> Send Email
         </LinkButton>
       </div>
 

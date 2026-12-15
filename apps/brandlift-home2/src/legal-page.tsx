@@ -38,10 +38,10 @@ export const LegalPage = ({doc, lead, title}: {doc: Doc; title: string; lead: st
           </Card>
           <a
             className="text-body mt-4 flex items-center gap-2 px-2 text-sm hover:text-accent"
-            data-bl-mail="Legal question"
+            data-bl-mail=""
             href={MAIL_FALLBACK}
           >
-            <Envelope height={14} width={14} /> Email us a question
+            <Envelope height={14} width={14} /> Send Email
           </a>
         </aside>
         {/* Static copy bundled at build time, not user input. */}

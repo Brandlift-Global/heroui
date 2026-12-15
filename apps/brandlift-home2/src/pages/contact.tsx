@@ -12,7 +12,7 @@ const channels = [
     href: MAIL_FALLBACK,
     icon: Envelope,
     mail: true,
-    title: "Email our team",
+    title: "Send Email",
   },
   {body: "Working with brands worldwide", icon: Globe, title: "Remote-first, globally"},
   {body: "Clear, no-pressure plan", icon: Clock, title: "One business day"},
@@ -66,7 +66,7 @@ const Contact = () => (
                   {c.href ? (
                     <a
                       className="bl-glass flex items-center gap-4 rounded-2xl px-4 py-3 no-underline transition-transform hover:-translate-y-0.5"
-                      data-bl-mail={"mail" in c ? "Website enquiry" : undefined}
+                      data-bl-mail={"mail" in c ? "" : undefined}
                       href={c.href}
                     >
                       {inner}

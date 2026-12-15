@@ -54,10 +54,10 @@ export const Footer = () => (
           <div className="flex flex-col gap-2 text-sm text-white/75">
             <a
               className="flex items-center gap-2 text-white/80 no-underline hover:text-white"
-              data-bl-mail="Website enquiry"
+              data-bl-mail=""
               href={MAIL_FALLBACK}
             >
-              <Envelope height={15} width={15} /> Email our team
+              <Envelope height={15} width={15} /> Send Email
             </a>
             <span className="flex items-center gap-2">
               <Globe height={15} width={15} /> Remote-first, working worldwide

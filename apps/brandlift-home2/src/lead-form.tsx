@@ -149,15 +149,10 @@ export const LeadForm = ({kind}: {kind: "contact" | "audit"}) => {
           <Alert.Content>
             <Alert.Title>We couldn&apos;t send that</Alert.Title>
             <Alert.Description>
-              {error} You can also{" "}
-              <a
-                className="font-semibold underline"
-                data-bl-mail="Website enquiry"
-                href={MAIL_FALLBACK}
-              >
-                email our team
+              {error}{" "}
+              <a className="font-semibold underline" data-bl-mail="" href={MAIL_FALLBACK}>
+                Send Email
               </a>
-              .
             </Alert.Description>
           </Alert.Content>
         </Alert>
