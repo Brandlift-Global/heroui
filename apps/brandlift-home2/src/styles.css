@@ -858,9 +858,11 @@ html[data-theme="dark"] {
   opacity: 1;
 }
 
-.bl-header[data-scrolled="true"] .bl-nav-inner {
-  height: 62px;
-  padding-inline: 14px 10px;
+@media (max-width: 1023.98px) {
+  .bl-header[data-scrolled="true"] .bl-nav-inner {
+    height: 62px;
+    padding-inline: 14px 10px;
+  }
 }
 
 .bl-header[data-scrolled="true"] .bl-nav-logo {
@@ -871,6 +873,41 @@ html[data-theme="dark"] {
   inset-inline: 22px;
   bottom: 0;
   opacity: 1;
+}
+
+/* Desktop: the header is not sticky. It sits over the hero and scrolls away
+   with the page; the floating glass island is kept for phones and tablets. */
+@media (min-width: 1024px) {
+  :root {
+    scroll-padding-top: 24px;
+  }
+
+  .bl-header {
+    position: absolute;
+  }
+
+  .bl-header[data-scrolled="true"] {
+    padding-inline: 0;
+  }
+
+  .bl-header[data-scrolled="true"] .bl-nav {
+    max-width: 100%;
+    margin-top: 0;
+    border-color: transparent;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .bl-header[data-scrolled="true"] .bl-nav::before,
+  .bl-header[data-scrolled="true"] .bl-nav-progress {
+    opacity: 0;
+  }
+
+  .bl-header[data-scrolled="true"] .bl-nav-logo {
+    transform: none;
+  }
 }
 
 /* Gliding highlight behind the hovered menu item */
